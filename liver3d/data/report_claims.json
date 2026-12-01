@@ -4,7 +4,7 @@
  "generated_by": "report-claims engineer (viewer/report_sources/build_report_claims.py)",
  "hierarchy": {
   "1": "Israeli revision (Dr. Kulikova, 08.09.2026, reading the 19.06.2026 study)",
-  "2": "LISOD rereads (Dr. Novikov, 19.05.2025 and 08.07.2026)",
+  "2": "LISOD rereads (Dr. Novikov: 19.05.2025, 08.07.2026, and 26.11.2026 on 24.11 PET-CT)",
   "3": "primary reports (Feofaniya 13.05.2025 and 19.06.2026; KMKOC 23.09.2026, the only reading of that date)",
   "4": "surgeon, opinion (Dr Fedorov 18.09.2026; hypotheses, not readings)",
   "0": "pathology (histology of the 05.10.2026 biopsies, report 13.10.2026; shown as P, outside the imaging hierarchy)"
@@ -6696,6 +6696,424 @@
      "lesion"
     ],
     "how": "claims engineer structure field + keyword tagger (tools/tag_report_claims.py)",
+    "keywords": []
+   }
+  },
+  {
+   "id": "nov_B_resection_bed",
+   "date_key": "nov2026",
+   "reader": "LISOD reread (Dr. Novikov), 26.11.2026",
+   "reader_rank": 2,
+   "source": {
+    "title": "Retrospective radiology analysis of the 24.11.2026 PET-CT (LISOD, Dr. M. Ye. Novikov, Report 735914)",
+    "report_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "original_page": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "document_ref": "[215]",
+    "original_file": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "translation_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "site_base": "https://hcl14.github.io/anastasia/"
+   },
+   "lang": "uk",
+   "quote_orig": "Виконана правобічна гемігепатектомія. НА місце резекції вікарно змістилася петля товстої кишки, поруч невелика кількість неактивної рідини, без товстостінних/відмежованих колекторів.",
+   "quote_en": "Right hemihepatectomy has been performed. A loop of large bowel has shifted vicariously into the resection bed, with a small amount of inactive fluid nearby and no thick-walled or walled-off collections.",
+   "highlight": [
+    "правобічна гемігепатектомія",
+    "Right hemihepatectomy",
+    "невелика кількість неактивної рідини"
+   ],
+   "lesion_id": "liver",
+   "structure": "liver",
+   "kind": "other",
+   "size_mm": null,
+   "change": null,
+   "suv": null,
+   "segment": "V–VIII (resected)",
+   "vessel": null,
+   "confidence": "clear",
+   "typo_note": "\"НА місце\" capitalises \"НА\" in the original PDF.",
+   "notes": "Post-op resection bed status confirmed on 24.11.2026 PET-CT.",
+   "verified": {
+    "quote_orig_found": true,
+    "in": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "quote_en_equals_hosted_translation": true
+   },
+   "model": {
+    "source": "S30/S20 converged",
+    "lesion": null,
+    "lesion_mapping": null
+   },
+   "viz": {
+    "date_key": "nov2026",
+    "verdict": "not comparable",
+    "reason": "post-operative resection bed finding"
+   },
+   "tags": {
+    "lesions": [],
+    "general": true,
+    "structures": [
+     "liver"
+    ],
+    "how": "manual addition for 26.11.2026 LISOD report",
+    "keywords": [
+     "liver"
+    ]
+   }
+  },
+  {
+   "id": "nov_B_remnant_growth",
+   "date_key": "nov2026",
+   "reader": "LISOD reread (Dr. Novikov), 26.11.2026",
+   "reader_rank": 2,
+   "source": {
+    "title": "Retrospective radiology analysis of the 24.11.2026 PET-CT (LISOD, Dr. M. Ye. Novikov, Report 735914)",
+    "report_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "original_page": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "document_ref": "[215]",
+    "original_file": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "translation_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "site_base": "https://hcl14.github.io/anastasia/"
+   },
+   "lang": "uk",
+   "quote_orig": "Відомі вузи, що лишаються у залишку печінки виросли з 09/2026, наприклад з 40 до 45 мм, активність їх також зросла, з SUVmax/peak 6.6/5.2 до 9,0/6,0. Нових окремих уражень в залишку печінки не знайдено.",
+   "quote_en": "The known nodules remaining in the liver remnant have grown since 09/2026, for example from 40 to 45 mm; their metabolic activity has also increased, from SUVmax/peak 6.6/5.2 to 9.0/6.0. No new separate lesions are found in the liver remnant.",
+   "highlight": [
+    "з 40 до 45 мм",
+    "SUVmax/peak 6.6/5.2 до 9,0/6,0",
+    "40 to 45 mm",
+    "9.0/6.0"
+   ],
+   "lesion_id": "L1",
+   "structure": "active",
+   "kind": "size_change",
+   "size_mm": [
+    45.0,
+    null,
+    null
+   ],
+   "change": {
+    "from": {
+     "date_key": "sep2026",
+     "size_mm": [
+      40.0,
+      null,
+      null
+     ]
+    },
+    "to": {
+     "date_key": "nov2026",
+     "size_mm": [
+      45.0,
+      null,
+      null
+     ]
+    },
+    "percent": 12.5
+   },
+   "suv": {
+    "max": 9.0,
+    "peak": 6.0,
+    "prior_max": 6.6,
+    "prior_peak": 5.2
+   },
+   "segment": "II/III",
+   "vessel": null,
+   "confidence": "clear",
+   "typo_note": "\"вузи\" (typo for \"вузли\") in the original PDF.",
+   "notes": "Comparators: 23/09/2026, 19/06/2026, 13/05/2025, 14/03/2024.",
+   "verified": {
+    "quote_orig_found": true,
+    "in": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "quote_en_equals_hosted_translation": true
+   },
+   "model": {
+    "source": "S30/S20 converged",
+    "lesion": "L1",
+    "lesion_mapping": null
+   },
+   "model_suv": {
+    "suv_max": 8.99,
+    "suv_peak": 6.12,
+    "active_mL": 45.54
+   },
+   "viz": {
+    "date_key": "nov2026",
+    "center_ras": [
+     -24.04,
+     22.85,
+     -242.86
+    ],
+    "axes_ras": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "reported_mm": [
+     45.0,
+     null,
+     null
+    ],
+    "model_mm": [
+     55.5,
+     60.8,
+     44.5
+    ],
+    "delta_pct": [
+     null,
+     null,
+     null
+    ],
+    "verdict": "not comparable",
+    "reason": "Nov 24 FDG PERCIST box (45.54 mL; SUVmax 8.99 matches LISOD 9.0)"
+   },
+   "tags": {
+    "lesions": [
+     "L1"
+    ],
+    "general": false,
+    "structures": [
+     "active",
+     "lesion",
+     "size"
+    ],
+    "how": "manual addition for 26.11.2026 LISOD report",
+    "keywords": [
+     "active"
+    ]
+   }
+  },
+  {
+   "id": "nov_B_stomach_removed",
+   "date_key": "nov2026",
+   "reader": "LISOD reread (Dr. Novikov), 26.11.2026",
+   "reader_rank": 2,
+   "source": {
+    "title": "Retrospective radiology analysis of the 24.11.2026 PET-CT (LISOD, Dr. M. Ye. Novikov, Report 735914)",
+    "report_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "original_page": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "document_ref": "[215]",
+    "original_file": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "translation_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "site_base": "https://hcl14.github.io/anastasia/"
+   },
+   "lang": "uk",
+   "quote_orig": "Видалено відомий неактивний залишок пухлини з шлунку.",
+   "quote_en": "The known inactive tumour remnant from the stomach has been removed.",
+   "highlight": [
+    "Видалено відомий неактивний залишок пухлини з шлунку",
+    "tumour remnant from the stomach has been removed"
+   ],
+   "lesion_id": "GF",
+   "structure": "stomach",
+   "kind": "other",
+   "size_mm": null,
+   "change": null,
+   "suv": null,
+   "segment": "stomach",
+   "vessel": null,
+   "confidence": "clear",
+   "typo_note": null,
+   "notes": "Confirms complete removal of the gastric lesion GF seen through Sep 2026.",
+   "verified": {
+    "quote_orig_found": true,
+    "in": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "quote_en_equals_hosted_translation": true
+   },
+   "model": {
+    "source": "S30/S20 converged",
+    "lesion": "GF",
+    "lesion_mapping": null
+   },
+   "viz": {
+    "date_key": "nov2026",
+    "verdict": "not comparable",
+    "reason": "lesion resected prior to 24.11.2026"
+   },
+   "tags": {
+    "lesions": [
+     "GF"
+    ],
+    "general": false,
+    "structures": [
+     "stomach"
+    ],
+    "how": "manual addition for 26.11.2026 LISOD report",
+    "keywords": [
+     "stomach"
+    ]
+   }
+  },
+  {
+   "id": "nov_B_ducts_vessels",
+   "date_key": "nov2026",
+   "reader": "LISOD reread (Dr. Novikov), 26.11.2026",
+   "reader_rank": 2,
+   "source": {
+    "title": "Retrospective radiology analysis of the 24.11.2026 PET-CT (LISOD, Dr. M. Ye. Novikov, Report 735914)",
+    "report_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "original_page": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "document_ref": "[215]",
+    "original_file": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "translation_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "site_base": "https://hcl14.github.io/anastasia/"
+   },
+   "lang": "uk",
+   "quote_orig": "Немає ознак кишкової непрохідності, асциту, гідронефрозу, розширення жовчних протоків, тромбів великих судин.",
+   "quote_en": "No signs of bowel obstruction, ascites, hydronephrosis, bile duct dilation, or great-vessel thrombi.",
+   "highlight": [
+    "розширення жовчних протоків",
+    "тромбів великих судин",
+    "bile duct dilation, or great-vessel thrombi"
+   ],
+   "lesion_id": "liver",
+   "structure": "vessels",
+   "kind": "vessel_relation",
+   "size_mm": null,
+   "change": null,
+   "suv": null,
+   "segment": null,
+   "vessel": "great vessels / bile ducts",
+   "confidence": "clear",
+   "typo_note": null,
+   "notes": null,
+   "verified": {
+    "quote_orig_found": true,
+    "in": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "quote_en_equals_hosted_translation": true
+   },
+   "model": {
+    "source": "S30/S20 converged",
+    "lesion": null,
+    "lesion_mapping": null
+   },
+   "viz": {
+    "date_key": "nov2026",
+    "verdict": "not comparable",
+    "reason": "no great-vessel thrombi or biliary dilation"
+   },
+   "tags": {
+    "lesions": [],
+    "general": true,
+    "structures": [
+     "portal",
+     "hepatic_veins",
+     "ivc"
+    ],
+    "how": "manual addition for 26.11.2026 LISOD report",
+    "keywords": [
+     "vessels"
+    ]
+   }
+  },
+  {
+   "id": "nov_B_conclusion",
+   "date_key": "nov2026",
+   "reader": "LISOD reread (Dr. Novikov), 26.11.2026",
+   "reader_rank": 2,
+   "source": {
+    "title": "Retrospective radiology analysis of the 24.11.2026 PET-CT (LISOD, Dr. M. Ye. Novikov, Report 735914)",
+    "report_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "original_page": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "document_ref": "[215]",
+    "original_file": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "translation_page": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html",
+    "site_base": "https://hcl14.github.io/anastasia/"
+   },
+   "lang": "uk",
+   "quote_orig": "Виконана правобічна гемігепатектомія, резекція шлунку з залишком відомої пухлини. Відомі ураження в лівій частці/залишку печінки помірно виросли за цей інтервал. Без нових окремих уражень, зокерма і легенях чи кістках.",
+   "quote_en": "Right hemihepatectomy and gastric resection with removal of the known tumour remnant have been performed. The known lesions in the left lobe / liver remnant have moderately grown over this interval. No new separate lesions, including in the lungs or bones.",
+   "highlight": [
+    "помірно виросли за цей інтервал",
+    "Без нових окремих уражень",
+    "moderately grown over this interval",
+    "No new separate lesions"
+   ],
+   "lesion_id": "L1",
+   "structure": "lesions",
+   "kind": "other",
+   "size_mm": null,
+   "change": null,
+   "suv": null,
+   "segment": "II/III",
+   "vessel": null,
+   "confidence": "clear",
+   "typo_note": "\"зокерма\" (typo for \"зокрема\") in the original PDF.",
+   "notes": "Overall radiological conclusion of Report 735914 (26.11.2026).",
+   "verified": {
+    "quote_orig_found": true,
+    "in": "docs/LISOD_PET_CT_24.11.2026_Radiology_Report_26.11.2026.pdf",
+    "quote_en_equals_hosted_translation": true
+   },
+   "model": {
+    "source": "S30/S20 converged",
+    "lesion": "L1",
+    "lesion_mapping": null
+   },
+   "viz": {
+    "date_key": "nov2026",
+    "center_ras": [
+     -22.36,
+     21.47,
+     -241.81
+    ],
+    "axes_ras": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "reported_mm": [
+     45.0,
+     null,
+     null
+    ],
+    "model_mm": [
+     58.8,
+     61.5,
+     39.2
+    ],
+    "delta_pct": [
+     null,
+     null,
+     null
+    ],
+    "verdict": "not comparable",
+    "reason": "Summary radiological conclusion linking to left-lobe remnant lesion L1"
+   },
+   "tags": {
+    "lesions": [
+     "L1",
+     "R1",
+     "GF"
+    ],
+    "general": true,
+    "structures": [
+     "liver",
+     "lesion"
+    ],
+    "how": "manual addition for 26.11.2026 LISOD report",
     "keywords": []
    }
   }

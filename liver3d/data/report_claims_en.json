@@ -591,6 +591,57 @@
    ],
    "gloss_source": "provided",
    "from_": "report_claims.json quote_en (claims engineer)"
+  },
+  "nov_B_resection_bed": {
+   "text": "Right hemihepatectomy has been performed. A loop of large bowel has shifted vicariously into the resection bed, with a small amount of inactive fluid nearby and no thick-walled or walled-off collections.",
+   "highlight": [
+    "правобічна гемігепатектомія",
+    "Right hemihepatectomy",
+    "невелика кількість неактивної рідини"
+   ],
+   "gloss_source": "hosted_translation",
+   "from_": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html"
+  },
+  "nov_B_remnant_growth": {
+   "text": "The known nodules remaining in the liver remnant have grown since 09/2026, for example from 40 to 45 mm; their metabolic activity has also increased, from SUVmax/peak 6.6/5.2 to 9.0/6.0. No new separate lesions are found in the liver remnant.",
+   "highlight": [
+    "з 40 до 45 мм",
+    "SUVmax/peak 6.6/5.2 до 9,0/6,0",
+    "40 to 45 mm",
+    "9.0/6.0"
+   ],
+   "gloss_source": "hosted_translation",
+   "from_": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html"
+  },
+  "nov_B_stomach_removed": {
+   "text": "The known inactive tumour remnant from the stomach has been removed.",
+   "highlight": [
+    "Видалено відомий неактивний залишок пухлини з шлунку",
+    "tumour remnant from the stomach has been removed"
+   ],
+   "gloss_source": "hosted_translation",
+   "from_": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html"
+  },
+  "nov_B_ducts_vessels": {
+   "text": "No signs of bowel obstruction, ascites, hydronephrosis, bile duct dilation, or great-vessel thrombi.",
+   "highlight": [
+    "розширення жовчних протоків",
+    "тромбів великих судин",
+    "bile duct dilation, or great-vessel thrombi"
+   ],
+   "gloss_source": "hosted_translation",
+   "from_": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html"
+  },
+  "nov_B_conclusion": {
+   "text": "Right hemihepatectomy and gastric resection with removal of the known tumour remnant have been performed. The known lesions in the left lobe / liver remnant have moderately grown over this interval. No new separate lesions, including in the lungs or bones.",
+   "highlight": [
+    "помірно виросли за цей інтервал",
+    "Без нових окремих уражень",
+    "moderately grown over this interval",
+    "No new separate lesions"
+   ],
+   "gloss_source": "hosted_translation",
+   "from_": "reports/2026_new_PET_CT_24Nov2026_LISOD_EN_translation.html"
   }
  }
 }

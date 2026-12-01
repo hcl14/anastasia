@@ -6189,7 +6189,16 @@
      "active_mL": 45.54,
      "radiological": {
       "note": "S30 IV portal-venous contrast CT hypodense core (14.44 mL, 65.6 HU) + FDG PERCIST (45.54 mL); PV/IVC/HV abutment (36° PV, 36° IVC at z=167 11.9 mm)."
-     }
+     },
+     "centroid_ras": [
+      -22.36,
+      21.47,
+      -241.81
+     ],
+     "long_axis_mm": 61.5,
+     "perp_axis_mm": 58.8,
+     "cc_extent_mm": 39.2,
+     "confidence": "S30 contrast CT core 14.44 mL (65.6 HU) + FDG PERCIST 45.54 mL (SUVmax 8.99 on S20/S40); LISOD retrospective read (26.11.2026, Dr M. Ye. Novikov): left-lobe remnant nodules grew 40 -> 45 mm, SUVmax/peak 6.6/5.2 -> 9.0/6.0; no new separate lesions."
     },
     "dec2026": {
      "mesh": "meshes/dec2026/dec01_lesion.ply",
