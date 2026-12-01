@@ -69,9 +69,9 @@ html{background:#e9ecf2}
 <div id="app">
   <aside id="side" aria-label="Viewer panels">
     <header class="side-head">
-      <h1>Liver across three dates</h1>
-      <div class="muted small" data-lang="en"><b>What this is:</b> 3D reconstruction of the liver and its tumours from three CT scans (13.05.2025, 19.06.2026, 23.09.2026), made with AI and checked against the reports — not a radiology report. <b>Click</b> a date to switch scans, <b>Compare</b> to see the earlier scan as an outline, hover a part for the doctors' statements. <b>Less certain:</b> segments and veins on 23.09.2026 (no contrast). <a href="../index.html#liver3d" target="_top">Back to the case summary</a></div>
-      <div class="muted small" data-lang="uk" translate="no"><b>Що це:</b> 3D-реконструкція печінки та пухлин за трьома КТ (13.05.2025, 19.06.2026, 23.09.2026), виконана за допомогою ШІ та звірена з висновками — це не радіологічний висновок. <b>Натисніть</b> дату, щоб перемкнути обстеження, <b>Порівняти</b> — щоб побачити попереднє обстеження контуром, наведіть на частину — побачите висновки лікарів. <b>Менш надійно:</b> сегменти та вени 23.09.2026 (без контрасту). <a href="../index.html#liver3d" target="_top">Назад до огляду випадку</a></div>
+      <h1>Liver across five scans</h1>
+      <div class="muted small" data-lang="en"><b>What this is:</b> 3D reconstruction of the liver and its tumours across five scans (13.05.2025, 19.06.2026, 23.09.2026, 24.11.2026 PET-CT, and 01.12.2026 multiphasic CT), made with AI and checked against the reports — not a radiology report. <b>Click</b> a date to view each scan separately, or click <b>Nov PET + Dec CT</b> (<b>Compare</b> on Dec 2026) to combine 01.12.2026 0.70 mm contrast CT anatomy with 24.11.2026 FDG PET activity. <a href="../index.html#liver3d" target="_top">Back to the case summary</a></div>
+      <div class="muted small" data-lang="uk" translate="no"><b>Що це:</b> 3D-реконструкція печінки та пухлин за п'ятьма обстеженнями (13.05.2025, 19.06.2026, 23.09.2026, 24.11.2026 ПЕТ-КТ і 01.12.2026 багатофазна КТ), виконана за допомогою ШІ та звірена з висновками — це не радіологічний висновок. <b>Натисніть</b> дату для окремого перегляду або <b>ПЕТ лист. + КТ груд.</b> (<b>Порівняти</b> на груд. 2026), щоб поєднати 01.12.2026 КТ (0.70 мм) із 24.11.2026 ФДГ-ПЕТ. <a href="../index.html#liver3d" target="_top">Назад до огляду випадку</a></div>
       <div id="sceneMeta" class="muted small"></div>
       <div id="sourceBanner" class="banner" hidden></div>
       <button id="sheetToggle" class="sheet-toggle" aria-controls="side" title="Close the panel">× <span class="tl-lbl">Close</span></button>
@@ -100,6 +100,7 @@ html{background:#e9ecf2}
       <div class="dates" role="group" aria-label="Scan date" id="dateButtons"></div>
       <button id="play" class="icon-btn" aria-pressed="false" title="Play through the dates (space)" aria-label="Play through the dates">&#9654;</button>
       <div class="toggles">
+        <button id="fuseBtn" class="tog" aria-pressed="false" title="Combine 01.12.2026 multiphasic CT with 24.11.2026 FDG PET-CT (click again or pick a single date to view separately)">Nov PET + Dec CT</button>
         <button id="compareBtn" class="tog" aria-pressed="false" title="Overlay the previous date as a ghost outline (C)">Compare</button>
         <span class="regghost-wrap">
           <label class="regghost" title="When off, the earlier scan is drawn in the plain spine-anchored scanner frame, as before registration was added">

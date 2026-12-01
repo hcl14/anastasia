@@ -64,6 +64,22 @@
     512,
     299
    ]
+  },
+  {
+   "key": "dec2026",
+   "label": "Dec 2026",
+   "scan": "2026-12-01",
+   "ct": "Shalimov multiphasic IV contrast CT (S9 Abd_Vein 0.70 mm + S6 Angio + S7 Art, 2,595 slices)",
+   "spacing_mm": [
+    0.834,
+    0.834,
+    0.7
+   ],
+   "shape": [
+    512,
+    512,
+    616
+   ]
   }
  ],
  "registration": {
@@ -140,6 +156,24 @@
       -0.02438402,
       0.99938783,
       -9.52647569,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
       0.0,
       0.0,
       0.0,
@@ -247,6 +281,20 @@
        "surf_p95_mm": 14.25,
        "centroid_offset_mm": 15.15
       }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
+      }
      }
     },
     "landmarks": {
@@ -335,6 +383,24 @@
       -0.02438402,
       0.99938783,
       -9.52647569,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
       0.0,
       0.0,
       0.0,
@@ -441,6 +507,20 @@
        "surf_mean_mm": 6.13,
        "surf_p95_mm": 11.34,
        "centroid_offset_mm": 14.03
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
       }
      }
     },
@@ -733,6 +813,24 @@
       0.0,
       0.0,
       1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
+      0.0,
+      0.0,
+      0.0,
+      1.0
      ]
     },
     "pair_matrix": {
@@ -832,6 +930,20 @@
        "surf_mean_mm": 4.82,
        "surf_p95_mm": 8.77,
        "centroid_offset_mm": 10.53
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
       }
      }
     },
@@ -1127,6 +1239,24 @@
       0.0,
       0.0,
       1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
+      0.0,
+      0.0,
+      0.0,
+      1.0
      ]
     },
     "pair_matrix": {
@@ -1226,6 +1356,20 @@
        "surf_mean_mm": 5.35,
        "surf_p95_mm": 10.16,
        "centroid_offset_mm": 12.62
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
       }
      }
     },
@@ -1535,6 +1679,24 @@
       0.0,
       0.0,
       1.0
+     ],
+     "dec2026": [
+      0.98824029,
+      -0.0689166,
+      -0.13649774,
+      -155.50301341,
+      0.1010653,
+      0.96427808,
+      0.24485421,
+      149.13094851,
+      0.11474727,
+      -0.25576997,
+      0.95990353,
+      874.7723665,
+      0.0,
+      0.0,
+      0.0,
+      1.0
      ]
     },
     "pair_matrix": {
@@ -1634,6 +1796,20 @@
        "surf_mean_mm": 10.9,
        "surf_p95_mm": 20.37,
        "centroid_offset_mm": 22.67
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.6535,
+       "surf_mean_mm": 8.95,
+       "surf_p95_mm": 19.17,
+       "centroid_offset_mm": 8.55
+      },
+      "L1": {
+       "dice": 0.4116,
+       "surf_mean_mm": 2.78,
+       "surf_p95_mm": 6.98,
+       "centroid_offset_mm": 1.09
       }
      }
     },
@@ -1943,6 +2119,24 @@
       0.0,
       0.0,
       1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
+      0.0,
+      0.0,
+      0.0,
+      1.0
      ]
     },
     "pair_matrix": {
@@ -2042,6 +2236,20 @@
        "surf_mean_mm": 1.74,
        "surf_p95_mm": 3.59,
        "centroid_offset_mm": 0.78
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
       }
      }
     },
@@ -2351,6 +2559,24 @@
       0.0,
       0.0,
       1.0
+     ],
+     "dec2026": [
+      0.99601626,
+      -0.08913423,
+      -0.00258889,
+      -6.75098001,
+      0.08915165,
+      0.99598864,
+      0.00765552,
+      -117.81312911,
+      0.00189614,
+      -0.00785582,
+      0.99996735,
+      862.77935354,
+      0.0,
+      0.0,
+      0.0,
+      1.0
      ]
     },
     "pair_matrix": {
@@ -2450,6 +2676,20 @@
        "surf_mean_mm": 13.69,
        "surf_p95_mm": 26.92,
        "centroid_offset_mm": 33.28
+      }
+     },
+     "nov2026__dec2026": {
+      "liver": {
+       "dice": 0.8107,
+       "surf_mean_mm": 5.3,
+       "surf_p95_mm": 16.01,
+       "centroid_offset_mm": 7.52
+      },
+      "L1": {
+       "dice": 0.2854,
+       "surf_mean_mm": 6.0,
+       "surf_p95_mm": 16.67,
+       "centroid_offset_mm": 13.84
       }
      }
     },
@@ -2773,6 +3013,15 @@
       "passed": true,
       "cc_count": 1
      }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_liver.ply",
+     "volume_mL": 1088.35,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "0.70 mm venous phase (S9 +75s); 1,008.7 cm³ functional parenchyma (Seg I 55.9 + Seg IV 263.5 = 319.4 cm³ FLR; Seg II+III 689.3 cm³). Rigidly aligned to 24.11 PET-CT using contrast portal vein (1.7 mm mean), IVC, hepatic veins, and liver mask."
     }
    }
   },
@@ -3074,6 +3323,12 @@
       "reviewed": true
      },
      "shown_as": "per-lesion part meshes (lesions[].parts); every voxel lies inside a lesion"
+    },
+    "dec2026": {
+     "mesh": null,
+     "volume_mL": 13.23,
+     "shown_as": "hypervascular rim envelope around L1 (37.76 mL total with rim; +13.23 mL rim over 24.53 mL core)",
+     "confidence": "S7 arterial + S9 venous multiphasic wash-in rim (73.5 HU vs 61.1 HU core)"
     }
    }
   },
@@ -3259,6 +3514,15 @@
       "passed": true,
       "cc_count": 1
      }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_portal.ply",
+     "volume_mL": 43.64,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "0.70 mm S9 venous + S7 arterial (S7 248.6 / S9 158.5 HU): P2/P3 (16.18 mL) encased 213.6° core / 324.6° rim; P4 (8.04 mL) clear by 11.66 mm (supports selective P2/P3 PVE). Cross-scan portal fit vs 24.11 PET-CT: 1.73 mm mean (p95 4.60 mm)."
     }
    }
   },
@@ -3358,6 +3622,15 @@
       "passed": true,
       "cc_count": 1
      }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_hepatic_veins.ply",
+     "volume_mL": 28.05,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "0.70 mm S9 venous (190.7–194.7 HU): LHV (19.45 mL) encased 172.6°/260.4°; MHV/V4 (8.60 mL) clear by 10.45 mm core / 7.68 mm rim; LHV+MHV confluence z=554 lies 17.9 mm cranial to tumour core (14.7 mm to rim)."
     }
    }
   },
@@ -3455,6 +3728,15 @@
       "passed": true,
       "cc_count": 1
      }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_ivc.ply",
+     "volume_mL": 64.93,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "Widely patent retrohepatic IVC (19.0–27.7 mm caliber, zero stenosis); 18.8 mm clear of core (15.55 mm from rim)."
     }
    }
   },
@@ -3465,7 +3747,17 @@
    "color": "#d63a3a",
    "opacity": 1.0,
    "default_visible": true,
-   "per_date": {},
+   "per_date": {
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_hepatic_artery.ply",
+     "volume_mL": 3.99,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "S6 Angio 1.0 mm (369.3 HU, single connected component): LHA (0.37 mL) contacts tumour (1.63 mm core / 1.09 mm rim); A4 to Seg IV clear by 14.22 mm."
+    }
+   },
    "not_visible": {
     "may2025": "NOT VISIBLE: hepatic_artery not attempted on may2025: no arterial phase on the disc (hepatic artery not separable); no dilated bile ducts seen; see report.md Consensus r1 (I17): A's NOTVISIBLE text accepted by the chief. Hepatic artery/GDA candidates (238,327,236) and (203,280,237), >=150 HU, not separable from enhanced mucosa/veins on this portal-venous phase; segment on the June arterial series. Consensus r2 (I19): NOTVISIBLE ...",
     "jun2026": "NOT AVAILABLE: no consensus/jun2026/masks/hepatic_artery.npy",
@@ -4432,6 +4724,15 @@
       "passed": true,
       "cc_count": 1
      }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_stomach.ply",
+     "volume_mL": 214.01,
+     "verify": {
+      "passed": true,
+      "cc_count": 1
+     },
+     "confidence": "Post-wedge resection stomach remnant on 01.12.2026 CT (S9)."
     }
    }
   }
@@ -5887,7 +6188,40 @@
      "suv_max": 7.77,
      "active_mL": 45.54,
      "radiological": {
-      "note": "S30 IV portal-venous contrast CT hypodense core (14.44 mL, 65.6 HU) + FDG PERCIST (45.54 mL); PV/IVC/HV abutment (36\u00b0 PV, 36\u00b0 IVC at z=167 11.9 mm)."
+      "note": "S30 IV portal-venous contrast CT hypodense core (14.44 mL, 65.6 HU) + FDG PERCIST (45.54 mL); PV/IVC/HV abutment (36° PV, 36° IVC at z=167 11.9 mm)."
+     }
+    },
+    "dec2026": {
+     "mesh": "meshes/dec2026/dec01_lesion.ply",
+     "volume_mL": 24.53,
+     "core_mL": 24.53,
+     "wall_mL": 13.23,
+     "long_axis_mm": 59.2,
+     "perp_axis_mm": 54.2,
+     "cc_extent_mm": 40.6,
+     "centroid_ras": [
+      -19.47,
+      175.19,
+      -1125.46
+     ],
+     "mean_hu": 61.1,
+     "confidence": "0.70 mm S9 venous CT core 24.53 mL (61.1 HU) + hypervascular rim envelope 37.76 mL (73.5 HU); solitary lesion (0 other liver lesions >= 0.4 mL). Overlay 24.11 FDG PET with Compare / Nov PET + Dec CT.",
+     "radiological": {
+      "model_mm": [
+       59.2,
+       54.2,
+       40.6
+      ],
+      "center_ras": [
+       -19.47,
+       175.19,
+       -1125.46
+      ],
+      "note": "01.12.2026 S9 Abd_Vein 0.70 mm solitary Seg II/III metastasis (24.53 mL core, 61.1 HU; 37.76 mL w/ rim, 73.5 HU); encases LHV (172.6°/260.4°) & P2/P3 (213.6°/324.6°); LHV+MHV confluence z=554 is 17.9 mm cranial to core (14.7 mm to rim); P4 clear 11.66 mm; Seg I+IV FLR 319.4 mL (25.2–26.5% sFLR)."
+     },
+     "verify": {
+      "passed": true,
+      "cc_count": 1
      }
     }
    },
@@ -5904,6 +6238,12 @@
      "active": "meshes/sep2026/lesion_L1_active.ply",
      "cores": "meshes/sep2026/lesion_L1_cores.ply",
      "walls": "meshes/sep2026/lesion_L1_walls.ply"
+    },
+    "dec2026": {
+     "walls": {
+      "mesh": "meshes/dec2026/dec01_lesion_with_rim.ply",
+      "volume_mL": 13.23
+     }
     }
    },
    "growth": {
@@ -5968,6 +6308,10 @@
      "confidence": "high",
      "label": 2,
      "label_name": "lesion 2"
+    },
+    "dec2026": {
+     "confidence": "direct continuity (7d post Nov 24 PET-CT; official written report pending)",
+     "method": "contrast vessel+liver rigid ICP (portal mean 1.73 mm)"
     }
    },
    "growth_sets": {

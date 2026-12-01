@@ -9,6 +9,10 @@ export const UK = {
   '3D liver model. Drag to rotate, wheel or pinch to zoom, right-drag or two fingers to pan.': '3D-модель печінки. Тягніть, щоб обертати; колесо або щипок — масштаб; права кнопка або два пальці — зсув.',
   'Scan date': 'Дата обстеження', 'Play through the dates (space)': 'Програти дати по черзі (пробіл)', 'Play through the dates': 'Програти дати по черзі',
   'Overlay the previous date as a ghost outline (C)': 'Накласти попередню дату контуром (C)', 'Compare': 'Порівняти',
+  'Nov PET + Dec CT': 'ПЕТ лист. + КТ груд.',
+  'Combine 01.12.2026 multiphasic CT with 24.11.2026 FDG PET-CT (click again or pick a single date to view separately)': 'Поєднати багатофазну КТ 01.12.2026 із ФДГ-ПЕТ-КТ 24.11.2026 (натисніть знову або оберіть одну дату для окремого перегляду)',
+  'Vessels (portal, veins, artery, IVC)': 'Судини (ворітна, печінкові вени, артерія, НПВ)',
+  'Cores / walls / rim': 'Ядра / стінки / обідок',
   'When off, the earlier scan is drawn in the plain spine-anchored scanner frame, as before registration was added': 'Якщо вимкнено, ранішнє обстеження показано в системі сканера за хребтом, як до появи суміщення',
   'Register earlier scan (align to current)': 'Сумістити ранішнє обстеження з поточним', 'Register': 'Сумістити',
   'Why the scans need aligning': 'Навіщо суміщувати обстеження', 'Colour lesion surfaces by growth (G)': 'Розфарбувати поверхні утворень за ростом (G)',
@@ -166,8 +170,8 @@ export const UK = {
   'the button "Operation 21.10" (or the box at the top of the Layers tab) marks on the Sep 2026 model what was removed: the right hemiliver as the union of the automatic segments V–VIII (red), the lesions by status, and a post-operative view without the resected parts.': 'кнопка «Операція 21.10» (або блок угорі вкладки «Шари») позначає на моделі вересня 2026, що видалено: праву половину печінки як об\'єднання автоматичних сегментів V–VIII (червоним), утворення за статусом, а також післяопераційний вигляд без видалених частин.',
 };
 
-const MON = { May: 'трав.', Jun: 'черв.', June: 'червень', Sep: 'вер.', Sept: 'вер.' };
-const DATE_L = { 'May 2025': 'травень 2025', 'June 2026': 'червень 2026', 'Sep 2026': 'вересень 2026', 'Jun 2026': 'черв. 2026' };
+const MON = { May: 'трав.', Jun: 'черв.', June: 'червень', Sep: 'вер.', Sept: 'вер.', Nov: 'лист.', Dec: 'груд.' };
+const DATE_L = { 'May 2025': 'травень 2025', 'June 2026': 'червень 2026', 'Sep 2026': 'вересень 2026', 'Jun 2026': 'черв. 2026', 'Nov 2026': 'листопад 2026', 'Dec 2026': 'грудень 2026' };
 const d = s => DATE_L[s] || s;
 const CT = s => s.replace('portal-venous CT', 'портально-венозна КТ').replace('non-contrast low-dose CT', 'безконтрастна низькодозова КТ');
 const verdict = s => s.replace(/^agrees/, 'збігається').replace(/^model larger/, 'модель більша').replace(/^model smaller/, 'модель менша').replace('not comparable', 'непорівнянно');
@@ -179,9 +183,10 @@ export const UK_PATTERNS = [
   [/^after the (\d\d\.\d\d\.\d{4}) scan$/, m => `після сканування ${m[1]}`],
   [/^Loading meshes (\d+)\/(\d+)(?: · (.+) of (.+))?$/, m => `Завантаження поверхонь ${m[1]}/${m[2]}` + (m[3] ? ` · ${m[3]} з ${m[4]}` : '')],
   [/^(\d+)\/(\d+) on (.+)$/, m => `${m[1]}/${m[2]} на ${d(m[3])}`],
-  [/^(May 2025|June 2026|Sep 2026|Jun 2026)$/, m => d(m[1])],
-  [/^(\d+) (May|Jun|Sept|Sep) (\d{4})$/, m => `${m[1]} ${MON[m[2]]} ${m[3]}`],
-  [/^(May 2025|Jun 2026|June 2026|Sep 2026) → (May 2025|Jun 2026|June 2026|Sep 2026)(.*)$/, (m, tr) => `${d(m[1])} → ${d(m[2])}${m[3] ? tr(m[3]) : ''}`],
+  [/^(May 2025|June 2026|Sep 2026|Jun 2026|Nov 2026|Dec 2026)$/, m => d(m[1])],
+  [/^(\d+) (May|Jun|Sept|Sep|Nov|Dec) (\d{4})$/, m => `${m[1]} ${MON[m[2]]} ${m[3]}`],
+  [/^(May 2025|Jun 2026|June 2026|Sep 2026|Nov 2026|Dec 2026) → (May 2025|Jun 2026|June 2026|Sep 2026|Nov 2026|Dec 2026)(.*)$/, (m, tr) => `${d(m[1])} → ${d(m[2])}${m[3] ? tr(m[3]) : ''}`],
+  [/^Combined PET \+ CT: (.+?) multiphasic CT \+ (.+?) FDG PET \(gold, ([\d.]+ mL)\) & liver\/L1 outline, placed with (.+) alignment$/, (m, tr) => `Поєднаний вигляд ПЕТ + КТ: ${d(m[1])} багатофазна КТ + ${d(m[2])} ФДГ-ПЕТ (золото, ${m[3]}) і контур печінки/L1, суміщено за «${tr(m[4])}»`],
   [/^: liver Dice ([\d.]+)(?: \(surface ([\d.]+) mm mean\))?$/, m => `: печінка Dice ${m[1]}` + (m[2] ? ` (поверхні в середньому ${m[2]} mm)` : '')],
   [/^liver Dice ([\d.]+)(?: \(surface ([\d.]+) mm mean\))?$/, m => `печінка Dice ${m[1]}` + (m[2] ? ` (поверхні в середньому ${m[2]} mm)` : '')],
   [/^(lesion )?centroid offset (.+?)( mm)(\.?)$/, m => `${m[1] ? 'зміщення центрів утворень' : 'зміщення центрів'} ${m[2]}${m[3]}${m[4]}`],

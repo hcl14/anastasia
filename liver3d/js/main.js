@@ -431,14 +431,15 @@ function wants(it, date = shown) {
 }
 function ghostWanted(it) {
   if (!state.compare || !shown || it.date !== prevDate(shown)) return false;
-  if (!(it.kind === 'lesion' || it.ctl === 'liver' || it.ctl === 'stomach')) return false;
+  const allowActive = shown === 'dec2026' && it.ctl === 'active';
+  if (!(it.kind === 'lesion' || it.ctl === 'liver' || it.ctl === 'stomach' || allowActive)) return false;
   const c = ctlState(it.ctl);
   return c.v && (!state.solo || state.solo === it.ctl);
 }
 function urlsFor(date) {
   const urls = new Set();
   for (const it of S.items[date] || []) if (wants(it, date) || (it.kind === 'growth' && state.growth && state.growthPair === it.pair && growthItem(it.lesion.id, it.date, it.pair) === it && ctlState(it.ctl).v)) urls.add(it.loadUrl);
-  if (state.compare) { const p = prevDate(date); for (const it of S.items[p] || []) if ((it.kind === 'lesion' || it.ctl === 'liver' || it.ctl === 'stomach') && ctlState(it.ctl).v) urls.add(it.loadUrl); }
+  if (state.compare) { const p = prevDate(date); for (const it of S.items[p] || []) if ((it.kind === 'lesion' || it.ctl === 'liver' || it.ctl === 'stomach' || (date === 'dec2026' && it.ctl === 'active')) && ctlState(it.ctl).v) urls.add(it.loadUrl); }
   return [...urls];
 }
 
@@ -498,8 +499,14 @@ function placeItem(it) {
 function ensureGhost(it) {
   if (it.ghost) return it.ghost;
   const g = peek(it.url); if (!g) return null;
-  const m = new THREE.Mesh(g, ghostMaterial(it.kind !== 'lesion'));
-  m.matrixAutoUpdate = false; m.renderOrder = 300 + it.sub; m.userData.ghostOf = it; m.visible = false;
+  const mat = ghostMaterial(it.kind !== 'lesion');
+  if (it.ctl === 'active') {
+    mat.uniforms.color.value.set(colorOf(it));
+    mat.uniforms.base.value = 0.28;
+    mat.uniforms.rim.value = 0.65;
+  }
+  const m = new THREE.Mesh(g, mat);
+  m.matrixAutoUpdate = false; m.renderOrder = (it.ctl === 'active' ? 295 : 300) + it.sub; m.userData.ghostOf = it; m.visible = false;
   dateGroup[it.date].add(m); it.ghost = m; return m;
 }
 
@@ -725,6 +732,7 @@ async function setDate(date, opts = {}) {
   updatePlanes();
   sync();
   renderDateButtons(false);
+  syncFuseBtn();
   refreshPanels();
   claimViz.onDate(shown);
   writeHash();
@@ -1091,8 +1099,23 @@ function glossary(open = false) {
   return h('details.glossary', { open: open || null }, h('summary', null, 'What do these numbers mean?'),
     h('dl', null, ...items.flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)])));
 }
+function syncFuseBtn() {
+  const b = $('#fuseBtn'); if (!b) return;
+  b.hidden = !S.dateByKey['dec2026'] || !S.dateByKey['nov2026'];
+  b.setAttribute('aria-pressed', String(state.compare && state.date === 'dec2026'));
+}
+function toggleFusePetCt() {
+  if (!S.dateByKey['dec2026'] || !S.dateByKey['nov2026']) return;
+  if (state.compare && state.date === 'dec2026') { setCompare(false); return; }
+  if (S.ctls.has('active') && !ctlState('active').v) { ctlState('active').v = true; refreshLayerRows(); }
+  state.compare = true; $('#compareBtn').setAttribute('aria-pressed', 'true');
+  syncFuseBtn();
+  if (state.date !== 'dec2026') setDate('dec2026');
+  else { ensureVisibleLoaded(); renderLegend(); writeHash(); }
+}
 function setCompare(on) {
   state.compare = on; $('#compareBtn').setAttribute('aria-pressed', String(on));
+  syncFuseBtn();
   ensureVisibleLoaded(); renderLegend(); writeHash();
 }
 function setGrowth(on, pair) {
@@ -1140,9 +1163,11 @@ function renderLegend() {
   renderVolumeLegend(host);
   if (state.compare) {
     const p = prevDate(shown);
-    host.append(h('div', { style: { marginTop: state.growth ? '6px' : 0 } }, h('span.ghostkey'),
-      p ? (state.regGhost ? `Ghost outline = ${dateLabel(p)} (liver and lesions), placed with the ${regModes()[state.reg]?.label || state.reg} alignment`
-        : `Ghost outline = ${dateLabel(p)} (liver and lesions), NOT registered: plain spine-anchored scanner frame (raw breathing shift)`) : 'Compare: no earlier date than the first scan.'),
+    const combDesc = shown === 'dec2026' && p === 'nov2026' && state.regGhost
+      ? `Combined PET + CT: ${dateLabel('dec2026')} multiphasic CT + ${dateLabel('nov2026')} FDG PET (gold, 45.5 mL) & liver/L1 outline, placed with ${regModes()[state.reg]?.label || state.reg} alignment`
+      : (p ? (state.regGhost ? `Ghost outline = ${dateLabel(p)} (liver and lesions), placed with the ${regModes()[state.reg]?.label || state.reg} alignment`
+        : `Ghost outline = ${dateLabel(p)} (liver and lesions), NOT registered: plain spine-anchored scanner frame (raw breathing shift)`) : 'Compare: no earlier date than the first scan.');
+    host.append(h('div', { style: { marginTop: state.growth ? '6px' : 0 } }, h('span.ghostkey'), combDesc),
       p && qualityText(qMode()) ? h('div.small', { class: 'reg-q', title: 'Residual after alignment for this date pair (registration_quality.json). Volumes are measured on each date\'s own CT and do not depend on the alignment.' }, (state.regGhost ? 'Residual: ' : 'Mismatch without registration: ') + qualityText(qMode(), shown, false) + groupQualityText(qMode())) : null);
   }
 }
@@ -1352,7 +1377,7 @@ function renderLayersPanel() {
   }
   refreshLayerRows();
 }
-const SHORT = [['liver', ['liver']], ['les:R1', ['les:R1']], ['les:L1', ['les:L1']], ['les:S8', ['les:S8']], ['Active tissue (PET)', ['active', 'active_pet_only']], ['Vessels (portal, hepatic veins, IVC)', ['portal', 'hepatic_veins', 'ivc']], ['Cores / walls', ['cores', 'walls']]];
+const SHORT = [['liver', ['liver']], ['les:R1', ['les:R1']], ['les:L1', ['les:L1']], ['les:S8', ['les:S8']], ['Active tissue (PET)', ['active', 'active_pet_only']], ['Vessels (portal, veins, artery, IVC)', ['portal', 'hepatic_veins', 'hepatic_artery', 'ivc']], ['Cores / walls / rim', ['cores', 'walls']]];
 function renderShortLayers() {
   const host = $('#shortLayers'); if (!host) return; host.innerHTML = '';
   for (const [label, ids] of SHORT) {
@@ -2168,6 +2193,7 @@ async function boot() {
     h('button.zb', { title: 'Zoom out', 'aria-label': 'Zoom out', onclick: () => zoomBy(1.4, controls.target) }, '−'));
   $('#play').onclick = togglePlay;
   $('#compareBtn').onclick = () => setCompare(!state.compare);
+  if ($('#fuseBtn')) $('#fuseBtn').onclick = toggleFusePetCt;
   $('#regGhost').onchange = e => setRegGhost(e.target.checked);
   initRegPopover();
   $('#growthBtn').onclick = () => setGrowth(!state.growth);
@@ -2189,6 +2215,7 @@ async function boot() {
   { let st = null; try { st = localStorage.getItem('liver3d-side'); } catch (e) { }
     setSide(!EMBED && (st === '1' || /(^#|&)tab=/.test(location.hash) || /(^#|&)claim=/.test(location.hash)), { store: false }); }
   $('#compareBtn').setAttribute('aria-pressed', String(state.compare));
+  syncFuseBtn();
   $('#growthBtn').setAttribute('aria-pressed', String(state.growth));
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applyTheme);
   addEventListener('hashchange', () => {
@@ -2217,7 +2244,7 @@ function preloadLod() { for (const it of S.items[shown] || []) if (it.urlLod && 
 function afterStateChange(cam, first) {
   for (const d of S.dates) dateGroup[d].matrix.copy(regM(d));
   renderRegButtons(); renderCutPanel(); updatePlanes();
-  $('#compareBtn').setAttribute('aria-pressed', String(state.compare)); $('#regGhost').checked = state.regGhost;
+  $('#compareBtn').setAttribute('aria-pressed', String(state.compare)); syncFuseBtn(); $('#regGhost').checked = state.regGhost;
   $('#growthBtn').setAttribute('aria-pressed', String(state.growth)); $('#growthPair').value = state.growthPair || '';
   $('#orbitBtn').setAttribute('aria-pressed', String(state.orbit)); $('#orbitBtn').disabled = !state.sel;
   controls.autoRotate = state.orbit;
