@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>01.12.2026 Multiphasic CT — 3D Liver, Hepatic Veins &amp; PVE Anatomy</title>
+<style>
+html,body{margin:0;height:100%;background:#050508;color:#e8e8e8;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{position:absolute;left:12px;top:12px;background:rgba(10,12,20,.88);border:1px solid #2a2f45;border-radius:8px;padding:8px 10px;max-width:295px;font-size:13px;max-height:calc(100% - 24px);overflow:auto}
+#panel.collapsed>*:not(#toggle){display:none}
+#toggle{background:#1d2b4f;color:#fff;border:1px solid #3a4a7a;border-radius:5px;padding:3px 8px;cursor:pointer;font-size:12px;margin:0 0 4px 0}
+#tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}#tools button{margin:0}
+#panel h1{font-size:14px;margin:0 0 6px;font-weight:600}
+label{display:flex;align-items:center;gap:8px;margin:4px 0;cursor:pointer;line-height:1.25}
+.sw{width:13px;height:13px;min-width:13px;border-radius:3px;display:inline-block;border:1px solid #666}
+input[type=range]{width:105px}
+button{background:#1d2b4f;color:#fff;border:1px solid #3a4a7a;border-radius:5px;padding:4px 9px;margin:6px 6px 0 0;cursor:pointer}
+#hint{position:absolute;right:12px;bottom:10px;color:#9aa;font-size:12px;max-width:52%;text-align:right}
+#legend{position:absolute;left:12px;bottom:10px;background:rgba(10,12,20,.82);border:1px solid #2a2f45;border-radius:6px;padding:5px 8px;font-size:11px;line-height:1.35;color:#dfe6f3;max-width:44%;pointer-events:none}
+#legend .sw{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:middle;border:1px solid #666}
+#legend span.it{display:inline-block;margin-right:10px;white-space:nowrap}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9ab}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="load">loading 01.12.2026 CT meshes…</div>
+<div id="panel"><button id="toggle">☰ layers &amp; controls</button><h1>CT 01.12.2026 — 3D Outflow &amp; PVE</h1>
+<div id="layers"></div>
+<div style="margin-top:6px"><label>liver / stomach opacity <input id="lop" type="range" min="0" max="1" step="0.02" value="0.16"></label>
+<label>tumour rim opacity <input id="mop" type="range" min="0" max="1" step="0.02" value="0.32"></label></div>
+<button id="rot">pause rotation</button><button id="reset">fit remnant liver</button><button id="zoom">zoom to tumour &amp; LHV</button>
+<div style="margin-top:6px;color:#9aa;font-size:12px">Anterior view on load, patient left on the right of the screen. Drag to rotate, wheel to zoom, right-drag to pan.</div></div>
+<div id="legend"></div>
+<div id="tools"><button id="fit">fit</button><button id="fs">fullscreen</button></div>
+<div id="hint">01.12.2026 Shalimov multiphasic CT registered to <code>S9 Abd_Vein 1.0</code> (+75s, 0.70 mm slices). LHV (172.6°/260.4°) and P2/P3 (213.6°/324.6°) are encased; MHV/V4 (10.45/7.68 mm), P4 (11.66 mm), A4 (14.22 mm) and IVC (18.8 mm) are clear. LHV + MHV/V4 join at z=554, 17.9 mm (core) / 14.7 mm (rim) cranial to the tumour.</div>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {PLYLoader} from 'three/addons/loaders/PLYLoader.js';
+const LAYERS=[
+ ['dec01_liver','remnant liver (1,088.4 total / 1,008.7 cm³ parenchyma)',0xf3d6c8,0.16,true],
+ ['dec01_stomach','stomach post-wedge (01.12.2026)',0xe9c7e9,0.16,true],
+ ['dec01_lesion','tumour core (24.53 cm³, S9 61.1 HU)',0x00e5ff,0.88,false],
+ ['dec01_lesion_with_rim','tumour + hypervascular rim (37.76 cm³)',0xffd400,0.32,true],
+ ['dec01_lhv','LHV — left hepatic vein (19.45 cm³, encased 172.6°–260.4°)',0x10b981,0.95,false],
+ ['dec01_mhv','MHV / V4 — Seg IV vein (8.60 cm³, clear ≥7.68 mm)',0x38bdf8,0.95,false],
+ ['dec01_portal','portal vein (43.64 cm³: P2/P3 16.18, P4 8.04 cm³)',0xfb923c,0.95,false],
+ ['dec01_hepatic_artery','hepatic artery (3.99 cm³, S6 369 HU; LHA 1.09–1.63 mm)',0xef4444,0.95,false],
+ ['dec01_ivc','IVC (64.93 cm³, clear ≥15.55 mm, no stenosis)',0x3b82f6,0.75,true]
+];
+const META={
+ liverCenter:[-19.4,175.0,-1132.3],
+ lesionCenter:[-19.5,175.2,-1125.5]
+};
+document.getElementById('legend').innerHTML='<b>01.12.2026 CT Layers</b><br>'+LAYERS.map(([k,label,col])=>`<span class="it"><span class="sw" style="background:#${col.toString(16).padStart(6,'0')}"></span>${label.replace(/ — .*$/,'').replace(/ \(.*$/,'')}</span>`).join(' ');
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setClearColor(0x050508);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,1,5000);camera.up.set(0,0,1);
+const controls=new OrbitControls(camera,canvas);controls.autoRotate=true;controls.autoRotateSpeed=1.0;controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,0.95));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(200,400,300);scene.add(key);
+const fill=new THREE.DirectionalLight(0xffffff,0.5);fill.position.set(-300,-200,100);scene.add(fill);
+const C=new THREE.Vector3(...META.liverCenter), CL=new THREE.Vector3(...META.lesionCenter);
+const meshes={};const loader=new PLYLoader();const panel=document.getElementById('layers');
+let pending=LAYERS.length;
+for(const [k,label,col,op,trans] of LAYERS){
+  loader.load('assets/meshes_dec01/'+k+'.ply?v=20261201r6',g=>{
+    g.computeVertexNormals();
+    const m=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:col,transparent:trans,opacity:op,depthWrite:!trans,roughness:0.5,metalness:0.0,side:THREE.DoubleSide}));
+    m.renderOrder=trans?(k==='dec01_liver'?3:2):1;meshes[k]=m;scene.add(m);
+    if(--pending===0){const el=document.getElementById('load');if(el)el.remove();computeBounds();}
+  });
+  const lab=document.createElement('label');lab.innerHTML=`<input type="checkbox" checked data-k="${k}"><span class="sw" style="background:#${col.toString(16).padStart(6,'0')}"></span>${label}`;panel.appendChild(lab);
+}
+panel.addEventListener('change',e=>{const k=e.target.dataset.k;if(meshes[k])meshes[k].visible=e.target.checked;});
+document.getElementById('lop').oninput=e=>{for(const k of ['dec01_liver','dec01_stomach'])if(meshes[k])meshes[k].material.opacity=+e.target.value;};
+document.getElementById('mop').oninput=e=>{if(meshes.dec01_lesion_with_rim)meshes.dec01_lesion_with_rim.material.opacity=+e.target.value;};
+document.getElementById('rot').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.target.textContent=controls.autoRotate?'pause rotation':'rotate';};
+let sceneRadius=130, lesionRadius=45;
+function fitDist(radius){const a=camera.aspect;const vfov=camera.fov*Math.PI/180;const hfov=2*Math.atan(Math.tan(vfov/2)*a);const f=Math.min(vfov,hfov);return radius/Math.sin(f/2)*1.08;}
+let curTarget=C, curRadius=sceneRadius;
+function view(target,radius){curTarget=target;curRadius=radius;const d=fitDist(radius);const dir=new THREE.Vector3().subVectors(camera.position,controls.target);if(dir.length()<1e-3)dir.set(0,1,0.12);dir.normalize();controls.target.copy(target);camera.position.copy(target).addScaledVector(dir,d);camera.lookAt(target);}
+function frontView(target,radius){curTarget=target;curRadius=radius;const d=fitDist(radius);controls.target.copy(target);camera.position.set(target.x,target.y+d,target.z+d*0.12);camera.lookAt(target);}
+document.getElementById('reset').onclick=()=>frontView(C,sceneRadius);
+document.getElementById('zoom').onclick=()=>frontView(CL,lesionRadius);
+document.getElementById('fit').onclick=()=>view(curTarget,curRadius);
+document.getElementById('fs').onclick=()=>{const el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();};
+const panelEl=document.getElementById('panel');
+document.getElementById('toggle').onclick=()=>panelEl.classList.toggle('collapsed');
+if(window.self!==window.top||innerWidth<760)panelEl.classList.add('collapsed');
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();view(curTarget,curRadius);}
+addEventListener('resize',resize);resize();frontView(C,sceneRadius);
+function computeBounds(){
+  const box=new THREE.Box3();for(const k in meshes)box.expandByObject(meshes[k]);
+  if(!box.isEmpty()){const sph=box.getBoundingSphere(new THREE.Sphere());sceneRadius=sph.radius;C.copy(sph.center);}
+  if(meshes.dec01_lesion){const b2=new THREE.Box3().expandByObject(meshes.dec01_lesion);if(meshes.dec01_lhv)b2.expandByObject(meshes.dec01_lhv);const s2=b2.getBoundingSphere(new THREE.Sphere());CL.copy(s2.center);lesionRadius=Math.max(38,s2.radius*0.85);}
+  frontView(C,sceneRadius);
+}
+window.dbg={camera,controls,meshes,get C(){return C},get r(){return sceneRadius}};
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+</script></body></html>
