@@ -7,7 +7,7 @@ import { loadGeometry, onProgress, peek, stats, setProgressLabel } from './meshl
 import { $, $$, h, esc, fmtVol, fmtPct, pctChange, fmtMB, fmtNum, debounce, clamp, ease } from './util.js?v=4443db0744';
 import { Reports, rankText, rankClass, eventLabel } from './reports.js?v=4443db0744';
 import { ClaimViz } from './claimviz.js?v=4443db0744';
-import { setUiLang, uiLang, initialUiLang, rememberUiLang, addStrings, T, tr } from './i18n.js?v=4443db0744';
+import { setUiLang, uiLang, initialUiLang, rememberUiLang, addStrings, T, tr } from './i18n.js?v=20261201a';
 
 // ---------------------------------------------------------------- constants
 const params = new URLSearchParams(location.search);
@@ -17,7 +17,7 @@ const resolve = p => new URL(p, SCENE_BASE).href;
 // embedded in a page (iframe on the case site): minimal chrome, light default layer set, low-detail meshes, no background prefetch
 const EMBED = params.get('embed') === '1' || /(^#|&)embed(=1)?(&|$)/.test(location.hash);
 const PREFETCH = params.get('prefetch') !== '0' && !EMBED;
-const EMBED_DEFAULT = new Set(['liver', 'les:R1', 'les:L1', 'les:S8', 'active', 'active_pet_only', 'portal', 'hepatic_veins', 'ivc', 'bile_ducts', 'gallbladder', 'contact_left_portal']);
+const EMBED_DEFAULT = new Set(['liver', 'les:R1', 'les:L1', 'les:S8', 'active', 'active_pet_only', 'portal', 'hepatic_veins', 'hepatic_artery', 'ivc', 'walls', 'bile_ducts', 'gallbladder', 'contact_left_portal']);
 if (EMBED) document.body.classList.add('embed');
 const CLAIMS_URL = params.get('claims'); // optional override, relative to the page
 

@@ -32,7 +32,7 @@ html{background:#e9ecf2}
 // version-stamped URLs (stale CSS/JS cannot be served), drives the progress bar through 'viewer code' -> 'liver 3D' -> 'scene',
 // and reloads once when this page itself is an older build than version.json. Written by tools/stamp_version.py (MARKUP).
 (function () {
-  var MARKUP = '065d35f0af';
+  var MARKUP = '20261201a1';
   var uk = false; try { uk = /(^#|&)ui=uk/.test(location.hash) || (!/(^#|&)ui=en/.test(location.hash) && (localStorage.getItem('liver3d-ui') === 'uk' || (!localStorage.getItem('liver3d-ui') && /^uk\b/i.test(navigator.language || '')))); } catch (e) { }
   var TX = uk ? { code: 'Завантаження переглядача…', mesh: 'Завантаження 3D-печінки…', prep: 'Підготовка сцени…' } : { code: 'Loading viewer…', mesh: 'Loading liver 3D…', prep: 'Preparing scene…' };
   var box = document.getElementById('boot'), bar = box.querySelector('i'), lab = box.querySelector('span');
