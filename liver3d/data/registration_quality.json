@@ -101,16 +101,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.8107,
+      "dice": 0.8108,
       "surf_mean_mm": 5.3,
-      "surf_p95_mm": 16.01,
-      "centroid_offset_mm": 7.52
+      "surf_p95_mm": 15.98,
+      "centroid_offset_mm": 7.45
      },
      "L1": {
-      "dice": 0.2854,
-      "surf_mean_mm": 6.0,
-      "surf_p95_mm": 16.67,
-      "centroid_offset_mm": 13.84
+      "dice": 0.2863,
+      "surf_mean_mm": 5.98,
+      "surf_p95_mm": 16.65,
+      "centroid_offset_mm": 13.79
      }
     }
    },
@@ -220,16 +220,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.8107,
+      "dice": 0.8108,
       "surf_mean_mm": 5.3,
-      "surf_p95_mm": 16.01,
-      "centroid_offset_mm": 7.52
+      "surf_p95_mm": 15.98,
+      "centroid_offset_mm": 7.45
      },
      "L1": {
-      "dice": 0.2854,
-      "surf_mean_mm": 6.0,
-      "surf_p95_mm": 16.67,
-      "centroid_offset_mm": 13.84
+      "dice": 0.2863,
+      "surf_mean_mm": 5.98,
+      "surf_p95_mm": 16.65,
+      "centroid_offset_mm": 13.79
      }
     }
    },
@@ -339,16 +339,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.8107,
-      "surf_mean_mm": 5.3,
-      "surf_p95_mm": 16.01,
-      "centroid_offset_mm": 7.52
+      "dice": 0.7749,
+      "surf_mean_mm": 6.04,
+      "surf_p95_mm": 16.31,
+      "centroid_offset_mm": 3.27
      },
      "L1": {
-      "dice": 0.2854,
-      "surf_mean_mm": 6.0,
-      "surf_p95_mm": 16.67,
-      "centroid_offset_mm": 13.84
+      "dice": 0.4325,
+      "surf_mean_mm": 3.26,
+      "surf_p95_mm": 8.84,
+      "centroid_offset_mm": 5.7
      }
     }
    },
@@ -458,16 +458,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.8107,
+      "dice": 0.8108,
       "surf_mean_mm": 5.3,
-      "surf_p95_mm": 16.01,
-      "centroid_offset_mm": 7.52
+      "surf_p95_mm": 15.98,
+      "centroid_offset_mm": 7.45
      },
      "L1": {
-      "dice": 0.2854,
-      "surf_mean_mm": 6.0,
-      "surf_p95_mm": 16.67,
-      "centroid_offset_mm": 13.84
+      "dice": 0.2863,
+      "surf_mean_mm": 5.98,
+      "surf_p95_mm": 16.65,
+      "centroid_offset_mm": 13.79
      }
     }
    },
@@ -591,16 +591,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.6535,
-      "surf_mean_mm": 8.95,
-      "surf_p95_mm": 19.17,
-      "centroid_offset_mm": 8.55
+      "dice": 0.7372,
+      "surf_mean_mm": 6.97,
+      "surf_p95_mm": 16.25,
+      "centroid_offset_mm": 6.51
      },
      "L1": {
-      "dice": 0.4116,
-      "surf_mean_mm": 2.78,
-      "surf_p95_mm": 6.98,
-      "centroid_offset_mm": 1.09
+      "dice": 0.3921,
+      "surf_mean_mm": 3.01,
+      "surf_p95_mm": 7.35,
+      "centroid_offset_mm": 0.0
      }
     }
    },
@@ -724,16 +724,16 @@
     },
     "nov2026__dec2026": {
      "liver": {
-      "dice": 0.8107,
+      "dice": 0.8108,
       "surf_mean_mm": 5.3,
-      "surf_p95_mm": 16.01,
-      "centroid_offset_mm": 7.52
+      "surf_p95_mm": 15.98,
+      "centroid_offset_mm": 7.45
      },
      "L1": {
-      "dice": 0.2854,
-      "surf_mean_mm": 6.0,
-      "surf_p95_mm": 16.67,
-      "centroid_offset_mm": 13.84
+      "dice": 0.2863,
+      "surf_mean_mm": 5.98,
+      "surf_p95_mm": 16.65,
+      "centroid_offset_mm": 13.79
      }
     }
    },
