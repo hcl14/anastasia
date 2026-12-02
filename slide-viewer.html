@@ -39,7 +39,9 @@ header a{color:var(--accent);font-size:13.5px}
 #over b{color:#ffd678}
 #hvc{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none}#hvnote{color:#7a3d00;font-weight:600}#ai{display:none;font-size:13px;color:var(--muted)}.aib{font:inherit;font-size:12.5px;margin-left:4px;font-size:12.5px;padding:2px 9px;border-radius:4px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}.aib.on{background:#6e28c8;border-color:#6e28c8;color:#fff}
 #qcleg{display:none;position:absolute;right:12px;bottom:12px;max-height:calc(100% - 24px);overflow:auto;z-index:6;background:rgba(255,255,255,.93);color:#111;padding:7px 10px;border-radius:6px;font-size:12.5px;max-width:340px;line-height:1.5}#qcleg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}#qcleg .n{color:#555;font-size:11.5px;margin-top:4px}#qcleg .mlk{margin-top:4px;font-size:11.5px;line-height:1.45;color:#333}#qcleg .mlk a{color:#0b5fa5;text-decoration:none;font-weight:600}#qcleg .mlk a:hover{text-decoration:underline}#qcleg input{width:100%}#qcleg .bar{height:10px;border-radius:3px;margin:3px 0 1px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)}#qcleg .ax{display:flex;justify-content:space-between;color:#555;font-size:11px}#qcleg section+section{border-top:1px solid #ccc;margin-top:6px;padding-top:6px}#over button{font:inherit;font-size:12.5px;margin-left:6px;padding:1px 8px;border-radius:4px;border:1px solid #ffd678;background:transparent;color:#ffd678;cursor:pointer}
-#allai{font:inherit;font-size:12.5px;padding:2px 9px;border-radius:4px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}#allai:hover{border-color:var(--accent);color:#fff}
+#allai,#measBtn,#measClr{font:inherit;font-size:12.5px;padding:2px 9px;border-radius:4px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}#allai:hover,#measBtn:hover,#measClr:hover{border-color:var(--accent);color:#fff}#measBtn.on{background:#0284c7;border-color:#38bdf8;color:#fff}#measClr{display:none;background:#4a1d2b;border-color:#9f3f58}
+#wrap.measuring #osd{cursor:crosshair}
+#measHint{display:none;position:absolute;left:50%;transform:translateX(-50%);top:10px;max-width:calc(100% - 300px);z-index:6;background:rgba(16,20,31,.92);color:#e8ecf3;border:1px solid #38bdf8;padding:5px 12px;border-radius:6px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.4);white-space:nowrap}
 #aimod{align-items:flex-start;padding:24px 14px}#aimod .box{width:min(920px,96vw);background:#172033;border:1px solid #32405c;border-radius:10px;padding:16px 18px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
 #aimod .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}#aimod h2{font-size:18px;margin:0;font-weight:600}
 #aimod .cls{font:inherit;font-size:13px;padding:3px 10px;border-radius:5px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}#aimod .cls:hover{border-color:var(--accent)}
@@ -54,13 +56,13 @@ header a{color:var(--accent);font-size:13.5px}
 .mcard .msl{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.mcard .msl a,.mcard .msl button{font:inherit;font-size:11.5px;padding:2px 7px;border-radius:4px;border:1px solid #3c4b69;background:#1a2540;color:#d6e4ff;text-decoration:none;cursor:pointer}.mcard .msl button{background:#5a23ad;border-color:#7d42d9;color:#fff}.mcard .msl a:hover{border-color:var(--accent)}
 #info{color:var(--muted);font-size:12.5px;padding:6px 14px;background:#14213d}
 </style>
-<script>(function(){var V="20261124-1230";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
+<script>(function(){var V="20261202-0105";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
 </head>
 <body>
 <header><h1 id="title">Slide viewer</h1><span class="meta" id="sub"></span>
 <span id="szsw">Size:<button data-k="o">Original</button><button data-k="l">Low</button><button data-k="m">Medium</button><button data-k="h">High</button></span>
-<span id="ai">AI layers:<button class="aib" data-l="qc" title="GrandQC artifact segmentation (Weng et al., Nat Commun 2024)">Quality (GrandQC)</button><button class="aib" data-l="nuc" title="MapDe nucleus density (TIAToolbox 2.1.3, CoNIC weights)">Nuclei (MapDe)</button><button class="aib" data-l="hv" title="HoVer-Net nuclear segmentation &amp; typing (TIAToolbox 2.1.3, PanNuke weights)">Outlines (HoVer-Net)</button><button class="aib" data-l="tissue" title="CONCH (Nat Med 2024) 7-class zero-shot spatial tissue &amp; tumour heatmap">Tissue Atlas (CONCH)</button><button class="aib" data-l="gist_patch" title="PathfinderLab GIST ResNet50 patch-level softmax &amp; confidence heatmap">GIST Patch Map</button><button class="aib" data-l="ki67" title="HistoForge DeepLIIF Ki-67 nuclear segmentation &amp; hotspot rings">Ki-67 (DeepLIIF)</button><button class="aib" data-l="bcat" title="Quantitative nuclear β-catenin H-DAB color deconvolution (30 regions)">β-catenin (DAB)</button><button class="aib" data-l="instanseg" title="InstanSeg 40× brightfield nuclear segmentation ROI &amp; QA preview">InstanSeg</button></span><button id="allai" type="button" title="Browse all computed AI masks, models, papers, GitHub and Hugging Face links">All AI models &amp; masks</button><a href="slides-2026-11.html" id="back">← all slide scans</a><a id="svs" href="#" target="_blank">original SVS on Drive</a><a id="dl" href="#" target="_blank">this JPEG on Drive</a></header>
-<div id="wrap"><div id="osd"></div><canvas id="hvc"></canvas>
+<button id="measBtn" type="button" title="Measure distance between two points (M)">Measure (mm)</button><button id="measClr" type="button" title="Clear all measurements">Clear</button><span id="ai">AI layers:<button class="aib" data-l="qc" title="GrandQC artifact segmentation (Weng et al., Nat Commun 2024)">Quality (GrandQC)</button><button class="aib" data-l="nuc" title="MapDe nucleus density (TIAToolbox 2.1.3, CoNIC weights)">Nuclei (MapDe)</button><button class="aib" data-l="hv" title="HoVer-Net nuclear segmentation &amp; typing (TIAToolbox 2.1.3, PanNuke weights)">Outlines (HoVer-Net)</button><button class="aib" data-l="tissue" title="CONCH (Nat Med 2024) 7-class zero-shot spatial tissue &amp; tumour heatmap">Tissue Atlas (CONCH)</button><button class="aib" data-l="gist_patch" title="PathfinderLab GIST ResNet50 patch-level softmax &amp; confidence heatmap">GIST Patch Map</button><button class="aib" data-l="ki67" title="HistoForge DeepLIIF Ki-67 nuclear segmentation &amp; hotspot rings">Ki-67 (DeepLIIF)</button><button class="aib" data-l="bcat" title="Quantitative nuclear β-catenin H-DAB color deconvolution (30 regions)">β-catenin (DAB)</button><button class="aib" data-l="instanseg" title="InstanSeg 40× brightfield nuclear segmentation ROI &amp; QA preview">InstanSeg</button></span><button id="allai" type="button" title="Browse all computed AI masks, models, papers, GitHub and Hugging Face links">All AI models &amp; masks</button><a href="slides-2026-11.html" id="back">← all slide scans</a><a id="svs" href="#" target="_blank">original SVS on Drive</a><a id="dl" href="#" target="_blank">this JPEG on Drive</a></header>
+<div id="wrap"><div id="osd"></div><canvas id="hvc"></canvas><div id="measHint"></div>
 <div id="pick" class="ov"><div class="box"><h2>Choose image size</h2><p id="pickp">The original scan has full 40× detail and loads only what is on screen. The three reduced sizes are single images: larger ones show more detail but take longer to load and need more memory.</p><div id="opts"></div>
 <p style="margin-top:10px">You can switch size later from the bar at the top.</p></div></div>
 <div id="load" class="ov" style="display:none"><div class="box"><div class="t" id="lt">Preparing…</div><div class="track"><div class="fill" id="lf"></div></div><div class="s" id="ls"></div></div></div>
@@ -98,7 +100,7 @@ if(meta.rescan){$('pickp').textContent='Rescan of '+meta.rescan+' (kept alongsid
 $('opts').innerHTML='<button class="opt rec" data-k="o"><b>Original scan</b> · full 40× detail<span class="tag">Recommended</span><span class="d">streamed: only the part on screen is loaded · '+natW+' × '+natH+' px · '+meta.native_um.toFixed(2)+' µm per pixel (full scan resolution)</span></button>'+
   ['l','m','h'].filter(k=>meta.sizes[k]).map(k=>'<button class="opt" data-k="'+k+'"><b>'+NAMES[k]+'</b> · '+fmt(meta.sizes[k].bytes)+(coarse&&small&&k==='h'?'<span class="warn">may not open on a phone</span>':'')+'<span class="d">'+DESC[k]+' · '+res(k)+'</span></button>').join('');
 $('szsw').querySelectorAll('button').forEach(b=>{if(b.dataset.k!=='o'&&!meta.sizes[b.dataset.k])b.style.display='none';});
-let viewer=null,cur=null,busy=false;
+let viewer=null,cur=null,busy=false,activeUm=meta.native_um,measuring=false,measStart=null,measHover=null;const measList=[];
 // switchable AI layers, precomputed per slide (H&E slides, including 23.11 rescans):
 //   qc  = GrandQC artifact map         img/slides_2026-11/qc_ai/<id>.png      + qc_ai.json
 //   nuc = TIAToolbox nucleus density   img/slides_2026-11/nuclei_ai/<id>.png  + nuclei_ai.json
@@ -129,10 +131,42 @@ function hvParse(buf,cx,cy){const v=new DataView(buf),n=buf.byteLength,paths=[0,
 function hvPump(){while(hvBusy<8&&hvQ.length){const i=hvQ.pop(),a=hvIdx.offs[i],b=hvIdx.offs[i+1];hvBusy++;hvFlight.add(i);
     fetch(LAY.hv.data.base+encodeURIComponent(sid)+'.bin',{headers:{Range:'bytes='+a+'-'+(b-1)}}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(buf=>{hvCells.set(i,hvParse(buf,(i%hvIdx.cols)*hvIdx.cell,Math.floor(i/hvIdx.cols)*hvIdx.cell));}).catch(()=>{hvFail++;hvBad.add(i);}).finally(()=>{hvBusy--;hvFlight.delete(i);hvPump();drawHV();});}}
 function hvNote(msg){const e=$('hvnote');if(e)e.textContent=hvFail?'Some outlines could not be loaded.':(msg||'');}
+function fmtDist(um){return um>=1000?(um/1000).toFixed(2)+' mm':um>=100?um.toFixed(0)+' µm':um.toFixed(1)+' µm';}
+function drawMeas(g,it,d){
+  const segs=measList.map((s,i)=>({a:s.a,b:s.b,lbl:'#'+(i+1)+' '+fmtDist(Math.hypot(it.viewportToImageCoordinates(s.b).x-it.viewportToImageCoordinates(s.a).x,it.viewportToImageCoordinates(s.b).y-it.viewportToImageCoordinates(s.a).y)*activeUm),pre:false}));
+  if(measuring&&measStart&&measHover){const ip1=it.viewportToImageCoordinates(measStart),ip2=it.viewportToImageCoordinates(measHover);segs.push({a:measStart,b:measHover,lbl:fmtDist(Math.hypot(ip2.x-ip1.x,ip2.y-ip1.y)*activeUm),pre:true});}
+  if(!segs.length&&!(measuring&&measStart))return;
+  g.save();g.setTransform(1,0,0,1,0,0);
+  if(measuring&&measStart){const ep=viewer.viewport.viewportToViewerElementCoordinates(measStart);g.fillStyle='#ffd400';g.strokeStyle='#000';g.lineWidth=2*d;g.beginPath();g.arc(ep.x*d,ep.y*d,5*d,0,Math.PI*2);g.fill();g.stroke();}
+  for(const sg of segs){
+    const eA=viewer.viewport.viewportToViewerElementCoordinates(sg.a),eB=viewer.viewport.viewportToViewerElementCoordinates(sg.b);
+    const ax=eA.x*d,ay=eA.y*d,bx=eB.x*d,by=eB.y*d;
+    g.setLineDash(sg.pre?[7*d,5*d]:[]);
+    g.lineWidth=4.5*d;g.strokeStyle='rgba(0,0,0,0.82)';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
+    g.lineWidth=2.2*d;g.strokeStyle=sg.pre?'#ffd400':'#00e5ff';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
+    g.setLineDash([]);
+    for(const [px,py] of [[ax,ay],[bx,by]]){g.fillStyle=sg.pre?'#ffd400':'#00e5ff';g.strokeStyle='#000';g.lineWidth=1.8*d;g.beginPath();g.arc(px,py,4.5*d,0,Math.PI*2);g.fill();g.stroke();}
+    const mx=(ax+bx)/2,my=(ay+by)/2;g.font='700 '+(13*d)+'px system-ui,sans-serif';
+    const padX=7*d,tw=g.measureText(sg.lbl).width+padX*2,bh=22*d;
+    g.fillStyle='rgba(16,20,31,0.92)';g.strokeStyle=sg.pre?'#ffd400':'#00e5ff';g.lineWidth=1.5*d;
+    g.fillRect(mx-tw/2,my-bh/2-14*d,tw,bh);g.strokeRect(mx-tw/2,my-bh/2-14*d,tw,bh);
+    g.fillStyle='#fff';g.textBaseline='middle';g.fillText(sg.lbl,mx-tw/2+padX,my-14*d);
+  }
+  g.restore();
+}
+function updMeasUI(){
+  $('measBtn').classList.toggle('on',measuring);$('wrap').classList.toggle('measuring',measuring);
+  $('measClr').style.display=measList.length?'inline-block':'none';
+  if(measuring){$('measHint').textContent=measStart?'Measure ON: click 2nd point on slide (Esc cancels 1st point)':'Measure ON: click 1st point on slide (drag/scroll still pans & zooms · Esc exits)';$('measHint').style.display='block';}
+  else{$('measHint').style.display='none';}
+}
+$('measBtn').onclick=()=>{measuring=!measuring;if(!measuring){measStart=null;measHover=null;}updMeasUI();drawHV();};
+$('measClr').onclick=()=>{measList.length=0;measStart=null;measHover=null;updMeasUI();drawHV();};
 function drawHV(){const c=$('hvc'),g=c.getContext('2d'),d=window.devicePixelRatio||1,cw=Math.round(c.clientWidth*d),ch=Math.round(c.clientHeight*d);
   if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);
   if(!viewer||!viewer.world.getItemCount())return;
   const it=viewer.world.getItemAt(0),O=new OpenSeadragon.Point(0,0),p0=it.imageToViewerElementCoordinates(O),p1=it.imageToViewerElementCoordinates(new OpenSeadragon.Point(1000,0));
+  drawMeas(g,it,d);
   const Lins=LAY.instanseg;
   if(Lins.on&&Lins.data&&Lins.data.slides[sid]){const st=Lins.data.slides[sid],sc=it.source.dimensions.x/natW,spx=(p1.x-p0.x)/1000*sc,box=st.size_px*(st.mpp/(meta.native_um||0.25));
     const rx=(p0.x+st.region_xy[0]*spx)*d,ry=(p0.y+st.region_xy[1]*spx)*d,rw=box*spx*d,rh=box*spx*d;
@@ -315,6 +349,7 @@ function open(src,z){
   mkViewer(ts,z,{imageLoaderLimit:8,crossOriginPolicy:false});
 }
 function mkViewer(ts,z,extra){
+  activeUm=z.um;
   viewer=OpenSeadragon(Object.assign({element:$('osd'),tileSources:ts,prefixUrl:'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.1/images/',
     showNavigator:true,navigatorPosition:'TOP_RIGHT',maxZoomPixelRatio:2,visibilityRatio:.5,immediateRender:true,
     gestureSettingsMouse:{clickToZoom:false}},extra));
@@ -333,11 +368,29 @@ function mkViewer(ts,z,extra){
       const b=$('over').querySelector('button');if(b)b.onclick=()=>pickSize(b.dataset.k);}
   };
   let wasOver=null;
-  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';upd();Object.values(LAY).forEach(L=>L.item=null);showAI();});
+  viewer.addHandler('canvas-click',e=>{
+    if(!measuring||!e.quick||!viewer.world.getItemCount())return;
+    e.preventDefaultAction=true;
+    const vp=viewer.viewport.viewerElementToViewportCoordinates(e.position);
+    if(!measStart){measStart=vp;measHover=vp;}else{measList.push({a:measStart,b:vp});measStart=null;measHover=null;}
+    updMeasUI();drawHV();
+  });
+  $('osd').addEventListener('pointermove',e=>{
+    if(!measuring||!measStart||!viewer||!viewer.world.getItemCount())return;
+    const rc=$('osd').getBoundingClientRect();
+    measHover=viewer.viewport.viewerElementToViewportCoordinates(new OpenSeadragon.Point(e.clientX-rc.left,e.clientY-rc.top));
+    drawHV();
+  });
+  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';upd();Object.values(LAY).forEach(L=>L.item=null);showAI();drawHV();});
   viewer.addHandler('update-viewport',drawHV);
   viewer.addHandler('open-failed',e=>fail('Viewer error: '+(e.message||'unknown')));
-  viewer.addHandler('animation',upd);viewer.addHandler('resize',upd);
+  viewer.addHandler('animation',()=>{upd();drawHV();});viewer.addHandler('resize',()=>{upd();drawHV();});
 }
+window.addEventListener('keydown',e=>{
+  if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='m'||e.key==='M'){$('measBtn').click();}
+  else if(e.key==='Escape'&&measuring){if(measStart){measStart=null;measHover=null;}else{measuring=false;}updMeasUI();drawHV();}
+});
 })();
 </script>
 </body>
