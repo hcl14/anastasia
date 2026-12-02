@@ -85,11 +85,11 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 1276,
-      "median_area_um2": 61.0,
-      "area_p10_um2": 31.2,
-      "area_p90_um2": 107.9,
-      "qa_img": "https://storage.googleapis.com/case-scans-84f618ae/phase2_gpu_2026-11-23/qa_instanseg_4488-8_Intern_rescan2.jpg"
+      "nuclei_count": 3325,
+      "median_area_um2": 24.5,
+      "area_p10_um2": 13.2,
+      "area_p90_um2": 49.5,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-8_Intern_rescan2.jpg"
     },
     "4488-9_rescan2": {
       "region_xy": [
@@ -176,10 +176,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 513,
-      "median_area_um2": 52.5,
-      "area_p10_um2": 18.0,
-      "area_p90_um2": 107.9,
+      "nuclei_count": 1185,
+      "median_area_um2": 20.8,
+      "area_p10_um2": 10.2,
+      "area_p90_um2": 39.2,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-2_Intern.jpg"
     },
     "4488-3_Intern": {
@@ -189,10 +189,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 1041,
-      "median_area_um2": 59.5,
-      "area_p10_um2": 18.5,
-      "area_p90_um2": 110.8,
+      "nuclei_count": 3319,
+      "median_area_um2": 24.2,
+      "area_p10_um2": 12.8,
+      "area_p90_um2": 59.8,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-3_Intern.jpg"
     },
     "4488-5_Intern": {
@@ -202,10 +202,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 4407,
-      "median_area_um2": 54.8,
-      "area_p10_um2": 21.5,
-      "area_p90_um2": 103.8,
+      "nuclei_count": 8992,
+      "median_area_um2": 32.2,
+      "area_p10_um2": 12.2,
+      "area_p90_um2": 67.5,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-5_Intern.jpg"
     },
     "4488-7_Intern": {
@@ -215,10 +215,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 1201,
-      "median_area_um2": 73.5,
-      "area_p10_um2": 25.2,
-      "area_p90_um2": 149.2,
+      "nuclei_count": 4460,
+      "median_area_um2": 30.8,
+      "area_p10_um2": 15.2,
+      "area_p90_um2": 62.5,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-7_Intern.jpg"
     },
     "4488-12": {
@@ -228,10 +228,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 4527,
-      "median_area_um2": 54.8,
-      "area_p10_um2": 28.2,
-      "area_p90_um2": 101.0,
+      "nuclei_count": 10856,
+      "median_area_um2": 23.0,
+      "area_p10_um2": 12.8,
+      "area_p90_um2": 42.0,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-12.jpg"
     },
     "4488-13": {
@@ -241,10 +241,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 2145,
-      "median_area_um2": 45.2,
-      "area_p10_um2": 20.8,
-      "area_p90_um2": 90.5,
+      "nuclei_count": 1422,
+      "median_area_um2": 22.1,
+      "area_p10_um2": 10.2,
+      "area_p90_um2": 51.5,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-13.jpg"
     },
     "4488-14": {
@@ -254,10 +254,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 2645,
-      "median_area_um2": 74.5,
-      "area_p10_um2": 32.2,
-      "area_p90_um2": 134.1,
+      "nuclei_count": 7196,
+      "median_area_um2": 31.0,
+      "area_p10_um2": 16.5,
+      "area_p90_um2": 52.8,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-14.jpg"
     },
     "4488-15": {
@@ -267,10 +267,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 2923,
-      "median_area_um2": 64.0,
-      "area_p10_um2": 33.0,
-      "area_p90_um2": 115.5,
+      "nuclei_count": 14768,
+      "median_area_um2": 35.5,
+      "area_p10_um2": 20.5,
+      "area_p90_um2": 57.8,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-15.jpg"
     },
     "4488-16": {
@@ -280,10 +280,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 1549,
-      "median_area_um2": 70.0,
-      "area_p10_um2": 27.5,
-      "area_p90_um2": 154.8,
+      "nuclei_count": 4534,
+      "median_area_um2": 33.2,
+      "area_p10_um2": 18.2,
+      "area_p90_um2": 55.0,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-16.jpg"
     },
     "4488-17": {
@@ -293,10 +293,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 1809,
-      "median_area_um2": 48.2,
-      "area_p10_um2": 27.2,
-      "area_p90_um2": 86.1,
+      "nuclei_count": 4115,
+      "median_area_um2": 30.0,
+      "area_p10_um2": 16.8,
+      "area_p90_um2": 54.5,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-17.jpg"
     },
     "4488-18": {
@@ -306,10 +306,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 2517,
-      "median_area_um2": 53.5,
-      "area_p10_um2": 25.5,
-      "area_p90_um2": 118.9,
+      "nuclei_count": 3596,
+      "median_area_um2": 35.0,
+      "area_p10_um2": 16.5,
+      "area_p90_um2": 60.8,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-18.jpg"
     },
     "cito699_Intern": {
@@ -319,10 +319,10 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 913,
-      "median_area_um2": 63.2,
-      "area_p10_um2": 28.5,
-      "area_p90_um2": 116.1,
+      "nuclei_count": 2486,
+      "median_area_um2": 23.8,
+      "area_p10_um2": 13.2,
+      "area_p90_um2": 42.5,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_cito699_Intern.jpg"
     },
     "4222-1": {
@@ -332,12 +332,12 @@
       ],
       "size_px": 4096,
       "mpp": 0.5,
-      "nuclei_count": 745,
-      "median_area_um2": 26.0,
-      "area_p10_um2": 9.8,
-      "area_p90_um2": 66.8,
+      "nuclei_count": 417,
+      "median_area_um2": 22.8,
+      "area_p10_um2": 9.7,
+      "area_p90_um2": 55.1,
       "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4222-1.jpg"
     }
   },
-  "v": "2026-12-02"
+  "v": "2026-12-02b"
 }
