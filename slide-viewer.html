@@ -63,7 +63,7 @@ header a{color:var(--accent);font-size:13.5px}
 .mcard .msl{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.mcard .msl a,.mcard .msl button{font:inherit;font-size:11.5px;padding:2px 7px;border-radius:4px;border:1px solid #3c4b69;background:#1a2540;color:#d6e4ff;text-decoration:none;cursor:pointer}.mcard .msl button{background:#5a23ad;border-color:#7d42d9;color:#fff}.mcard .msl a:hover{border-color:var(--accent)}
 #info{color:var(--muted);font-size:12.5px;padding:6px 14px;background:#14213d}
 </style>
-<script>(function(){var V="20261202-0135";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
+<script>(function(){var V="20261202-0140";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
 </head>
 <body>
 <header><h1 id="title">Slide viewer</h1><span class="meta" id="sub"></span>
@@ -108,6 +108,8 @@ $('opts').innerHTML='<button class="opt rec" data-k="o"><b>Original scan</b> · 
   ['l','m','h'].filter(k=>meta.sizes[k]).map(k=>'<button class="opt" data-k="'+k+'"><b>'+NAMES[k]+'</b> · '+fmt(meta.sizes[k].bytes)+(coarse&&small&&k==='h'?'<span class="warn">may not open on a phone</span>':'')+'<span class="d">'+DESC[k]+' · '+res(k)+'</span></button>').join('');
 $('szsw').querySelectorAll('button').forEach(b=>{if(b.dataset.k!=='o'&&!meta.sizes[b.dataset.k])b.style.display='none';});
 let viewer=null,cur=null,busy=false,activeUm=meta.native_um,measuring=false,measStart=null,measHover=null;const measList=[];
+const _px=qs.get('x'),_py=qs.get('y'),_pz=qs.get('z');
+let initView=(_px!==null&&_px!==''&&_py!==null&&_py!==''&&Number.isFinite(+_px)&&Number.isFinite(+_py))?{x:+_px,y:+_py,z:(_pz!==null&&_pz!==''&&Number.isFinite(+_pz)&&+_pz>0)?+_pz:0}:null;
 // switchable AI layers, precomputed per slide (H&E slides, including 23.11 rescans):
 //   qc  = GrandQC artifact map         img/slides_2026-11/qc_ai/<id>.png      + qc_ai.json
 //   nuc = TIAToolbox nucleus density   img/slides_2026-11/nuclei_ai/<id>.png  + nuclei_ai.json
@@ -123,9 +125,10 @@ const LAY={
   instanseg:{dir:'phase2_ai',json:'instanseg_ai.json',data:null,on:false,item:null,op:.85,noImg:true,gcs:false}
 };
 const wantAI=new Set((qs.get('ai')||'').split(',').filter(Boolean));
+function toggleLayer(k){const L=LAY[k];if(!L||!L.data)return;L.on=!L.on;if(!L.on)wantAI.delete(k);const hb=document.querySelector('.aib[data-l="'+k+'"]');if(hb)hb.classList.toggle('on',L.on);showAI();}
 Object.entries(LAY).forEach(([k,L])=>fetch((L.gcs?GCS_OV:'img/slides_2026-11/')+L.dir+'/'+L.json,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(j&&j.slides&&j.slides[sid]){L.data=j;$('ai').style.display='inline-flex';const b=document.querySelector('.aib[data-l="'+k+'"]');if(b){b.style.display='inline-block';if(wantAI.has(k)){L.on=true;b.classList.add('on');showAI();}}}}).catch(()=>{}));
-document.querySelectorAll('.aib').forEach(b=>{b.style.display='none';b.onclick=()=>{const L=LAY[b.dataset.l];L.on=!L.on;b.classList.toggle('on',L.on);showAI();};});
+document.querySelectorAll('.aib').forEach(b=>{b.style.display='none';b.onclick=()=>toggleLayer(b.dataset.l);});
 const fmtN=n=>n.toLocaleString('en-US');
 // HoVer-Net outlines: per-slide binary in the bucket, read one 4096-px cell at a time with range requests, drawn on a canvas over the viewer
 const HVC=['#9aa0a6','#e60000','#00a000','#0060e0','#c9a400','#ff7a00'],HVN=['Unclassified','Neoplastic','Inflammatory','Connective','Dead','Non-neoplastic epithelial'],HVZOOM=0.08;
@@ -245,7 +248,7 @@ function openAIModal(){
   const cats=[...new Set(EXTRA_AI_MODELS.map(x=>x.cat))];
   const extraHtml=cats.map(c=>'<h3>'+c+'</h3><div class="mgrid">'+EXTRA_AI_MODELS.filter(x=>x.cat===c).map(x=>card(x.name,'GCS (.npy / JSON)',false,x.desc,x.res,x.links,'')).join('')+'</div>').join('');
   $('aimod-list').innerHTML='<h3>Interactive WSI overlay masks (selectable in viewer)</h3><div class="mgrid">'+ovCards+'</div>'+extraHtml;
-  $('aimod-list').querySelectorAll('button[data-toggle]').forEach(btn=>{btn.onclick=()=>{const k=btn.dataset.toggle,L=LAY[k];L.on=!L.on;const hb=document.querySelector('.aib[data-l="'+k+'"]');if(hb)hb.classList.toggle('on',L.on);showAI();show('aimod',0);};});
+  $('aimod-list').querySelectorAll('button[data-toggle]').forEach(btn=>{btn.onclick=()=>{toggleLayer(btn.dataset.toggle);show('aimod',0);};});
   show('aimod',1);
 }
 $('allai').onclick=openAIModal;$('aimod-x').onclick=()=>show('aimod',0);
@@ -387,13 +390,12 @@ function mkViewer(ts,z,extra){
     measHover=viewer.viewport.viewerElementToViewportCoordinates(new OpenSeadragon.Point(e.clientX-rc.left,e.clientY-rc.top));
     drawHV();
   });}
-  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';const sx=qs.get('x'),sy=qs.get('y'),sz=qs.get('z');if(sx!==null&&sy!==null&&Number.isFinite(+sx)&&Number.isFinite(+sy)&&viewer.world.getItemCount()){const it=viewer.world.getItemAt(0),sc=natW?it.source.dimensions.x/natW:1;viewer.viewport.panTo(it.imageToViewportCoordinates(new OpenSeadragon.Point(+sx*sc,+sy*sc)),true);if(sz!==null&&+sz>0)viewer.viewport.zoomTo(it.imageToViewportZoom(+sz*sc),null,true);}upd();Object.values(LAY).forEach(L=>L.item=null);showAI();drawHV();});
+  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';if(initView&&viewer.world.getItemCount()){const v=initView;initView=null;const it=viewer.world.getItemAt(0),sc=natW?it.source.dimensions.x/natW:1,pt=it.imageToViewportCoordinates(new OpenSeadragon.Point(v.x*sc,v.y*sc));if(v.z>0)viewer.viewport.zoomTo(it.imageToViewportZoom(v.z*sc),pt,true);viewer.viewport.panTo(pt,true);}upd();Object.values(LAY).forEach(L=>L.item=null);showAI();drawHV();});
   viewer.addHandler('update-viewport',drawHV);
   viewer.addHandler('open-failed',e=>fail('Viewer error: '+(e.message||'unknown')));
   viewer.addHandler('animation',()=>{upd();drawHV();});viewer.addHandler('resize',()=>{upd();drawHV();});
 }
 const ctx=$('ctxmenu'),hideCtx=()=>{if(ctx)ctx.style.display='none';};
-function toggleLayer(k){const L=LAY[k];if(!L||!L.data)return;L.on=!L.on;const hb=document.querySelector('.aib[data-l="'+k+'"]');if(hb)hb.classList.toggle('on',L.on);showAI();}
 const CTX_LBL={qc:'Quality (GrandQC)',nuc:'Nuclei (MapDe)',hv:'Outlines (HoVer-Net)',tissue:'Tissue Atlas (CONCH)',gist_patch:'GIST Patch Map',ki67:'Ki-67 (DeepLIIF)',bcat:'β-catenin (DAB)',instanseg:'InstanSeg'};
 $('osd').addEventListener('contextmenu',e=>{
   if(!viewer||!viewer.world.getItemCount())return;
@@ -420,10 +422,11 @@ $('osd').addEventListener('contextmenu',e=>{
   add('copy','Copy link to this location','',()=>{
     const ai=Object.keys(LAY).filter(x=>LAY[x].on),iz=it.viewportToImageZoom(viewer.viewport.getZoom(true))/sc;
     const u=location.origin+location.pathname+'?s='+encodeURIComponent(sid)+(cur?'&q='+cur:'')+'&x='+nx+'&y='+ny+'&z='+iz.toFixed(3)+(ai.length?'&ai='+encodeURIComponent(ai.join(',')):'');
-    if(navigator.clipboard)navigator.clipboard.writeText(u).catch(()=>{});
-    $('notice').textContent='Copied link at ('+nx+', '+ny+' px).';$('notice').style.display='block';setTimeout(()=>{$('notice').style.display='none';},2500);
+    const flash=msg=>{$('notice').textContent=msg;$('notice').style.display='block';setTimeout(()=>{$('notice').style.display='none';},2500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>flash('Copied link at ('+nx+', '+ny+' px).')).catch(()=>{try{history.replaceState(null,'',u);}catch(e){}flash('Location updated in URL ('+nx+', '+ny+' px).');});
+    else{try{history.replaceState(null,'',u);}catch(e){}flash('Location updated in URL ('+nx+', '+ny+' px).');}
   });
-  add('z11','Zoom 1:1 native detail','',()=>viewer.viewport.zoomTo(it.imageToViewportZoom(sc/(window.devicePixelRatio||1)),vp));
+  add('z11','Zoom 1:1 image pixels','',()=>viewer.viewport.zoomTo(it.imageToViewportZoom(1/(window.devicePixelRatio||1)),vp));
   add('zfit','Reset view (fit slide)','',()=>viewer.viewport.goHome());
   const avail=Object.keys(LAY).filter(k=>LAY[k].data);
   if(avail.length){
