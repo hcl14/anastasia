@@ -1,0 +1,478 @@
+{
+  "classes": [
+    {
+      "id": "gist_spindle",
+      "label": "Spindle-cell tumour / GIST",
+      "rgb": [
+        230,
+        35,
+        35
+      ]
+    },
+    {
+      "id": "desmoid",
+      "label": "Desmoid fibromatosis / collagenous stroma",
+      "rgb": [
+        255,
+        140,
+        0
+      ]
+    },
+    {
+      "id": "hyalinized",
+      "label": "Hyalinized / treated tumour scar",
+      "rgb": [
+        230,
+        194,
+        0
+      ]
+    },
+    {
+      "id": "gastric",
+      "label": "Normal gastric wall / mucosa",
+      "rgb": [
+        0,
+        180,
+        160
+      ]
+    },
+    {
+      "id": "liver",
+      "label": "Normal liver parenchyma",
+      "rgb": [
+        43,
+        125,
+        233
+      ]
+    },
+    {
+      "id": "adipose",
+      "label": "Adipose tissue (fat)",
+      "rgb": [
+        158,
+        154,
+        200
+      ]
+    },
+    {
+      "id": "necrosis_infl",
+      "label": "Necrosis / dense inflammation",
+      "rgb": [
+        138,
+        43,
+        226
+      ]
+    }
+  ],
+  "slides": {
+    "4488-1_Intern": {
+      "patches": 1029,
+      "patch_um": 511.9,
+      "mean_conf": 0.549,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 4.1,
+        "desmoid": 41.1,
+        "hyalinized": 27.8,
+        "gastric": 7.3,
+        "liver": 0.0,
+        "adipose": 12.9,
+        "necrosis_infl": 6.8
+      },
+      "w_frac": 1.0
+    },
+    "4488-2_Intern": {
+      "patches": 1295,
+      "patch_um": 511.9,
+      "mean_conf": 0.516,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 0.1,
+        "desmoid": 46.6,
+        "hyalinized": 34.9,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 7.9,
+        "necrosis_infl": 10.6
+      },
+      "w_frac": 1.0
+    },
+    "4488-3_Intern": {
+      "patches": 1620,
+      "patch_um": 511.9,
+      "mean_conf": 0.532,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 1.7,
+        "desmoid": 41.2,
+        "hyalinized": 34.9,
+        "gastric": 0.1,
+        "liver": 0.0,
+        "adipose": 9.9,
+        "necrosis_infl": 12.2
+      },
+      "w_frac": 1.0
+    },
+    "4488-4_Intern_rescan2": {
+      "patches": 1620,
+      "patch_um": 511.9,
+      "mean_conf": 0.569,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 3.1,
+        "desmoid": 48.0,
+        "hyalinized": 32.1,
+        "gastric": 0.0,
+        "liver": 0.1,
+        "adipose": 8.5,
+        "necrosis_infl": 8.3
+      },
+      "w_frac": 1.0
+    },
+    "4488-5_Intern": {
+      "patches": 1418,
+      "patch_um": 511.9,
+      "mean_conf": 0.503,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 0.2,
+        "desmoid": 48.4,
+        "hyalinized": 25.3,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 13.9,
+        "necrosis_infl": 12.2
+      },
+      "w_frac": 1.0
+    },
+    "4488-6_Intern_rescan2": {
+      "patches": 721,
+      "patch_um": 511.9,
+      "mean_conf": 0.767,
+      "top_class": "adipose",
+      "top_label": "Adipose tissue (fat)",
+      "pcts": {
+        "gist_spindle": 2.2,
+        "desmoid": 28.3,
+        "hyalinized": 6.4,
+        "gastric": 0.3,
+        "liver": 0.0,
+        "adipose": 58.8,
+        "necrosis_infl": 4.0
+      },
+      "w_frac": 1.0
+    },
+    "4488-7_Intern": {
+      "patches": 258,
+      "patch_um": 511.9,
+      "mean_conf": 0.79,
+      "top_class": "adipose",
+      "top_label": "Adipose tissue (fat)",
+      "pcts": {
+        "gist_spindle": 5.8,
+        "desmoid": 28.7,
+        "hyalinized": 0.0,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 62.0,
+        "necrosis_infl": 3.5
+      },
+      "w_frac": 1.0
+    },
+    "4488-8_Intern_rescan2": {
+      "patches": 612,
+      "patch_um": 511.9,
+      "mean_conf": 0.673,
+      "top_class": "necrosis_infl",
+      "top_label": "Necrosis / dense inflammation",
+      "pcts": {
+        "gist_spindle": 0.3,
+        "desmoid": 27.3,
+        "hyalinized": 2.3,
+        "gastric": 0.0,
+        "liver": 0.3,
+        "adipose": 33.7,
+        "necrosis_infl": 36.1
+      },
+      "w_frac": 1.0
+    },
+    "4488-9_rescan2": {
+      "patches": 1094,
+      "patch_um": 511.9,
+      "mean_conf": 0.724,
+      "top_class": "adipose",
+      "top_label": "Adipose tissue (fat)",
+      "pcts": {
+        "gist_spindle": 0.0,
+        "desmoid": 10.8,
+        "hyalinized": 4.6,
+        "gastric": 1.9,
+        "liver": 0.0,
+        "adipose": 76.6,
+        "necrosis_infl": 6.1
+      },
+      "w_frac": 1.0
+    },
+    "4488-10_26": {
+      "patches": 1304,
+      "patch_um": 511.9,
+      "mean_conf": 0.794,
+      "top_class": "gist_spindle",
+      "top_label": "Spindle-cell tumour / GIST",
+      "pcts": {
+        "gist_spindle": 45.2,
+        "desmoid": 20.2,
+        "hyalinized": 13.1,
+        "gastric": 0.0,
+        "liver": 4.9,
+        "adipose": 2.8,
+        "necrosis_infl": 13.7
+      },
+      "w_frac": 1.0
+    },
+    "4488-11_rescan2": {
+      "patches": 1015,
+      "patch_um": 511.9,
+      "mean_conf": 0.757,
+      "top_class": "gist_spindle",
+      "top_label": "Spindle-cell tumour / GIST",
+      "pcts": {
+        "gist_spindle": 37.0,
+        "desmoid": 17.4,
+        "hyalinized": 17.3,
+        "gastric": 0.2,
+        "liver": 6.6,
+        "adipose": 4.8,
+        "necrosis_infl": 16.6
+      },
+      "w_frac": 1.0
+    },
+    "4488-12": {
+      "patches": 534,
+      "patch_um": 511.9,
+      "mean_conf": 0.802,
+      "top_class": "gist_spindle",
+      "top_label": "Spindle-cell tumour / GIST",
+      "pcts": {
+        "gist_spindle": 56.9,
+        "desmoid": 12.2,
+        "hyalinized": 15.2,
+        "gastric": 0.0,
+        "liver": 2.8,
+        "adipose": 2.8,
+        "necrosis_infl": 10.1
+      },
+      "w_frac": 1.0
+    },
+    "4488-13": {
+      "patches": 741,
+      "patch_um": 511.9,
+      "mean_conf": 0.664,
+      "top_class": "hyalinized",
+      "top_label": "Hyalinized / treated tumour scar",
+      "pcts": {
+        "gist_spindle": 3.8,
+        "desmoid": 6.3,
+        "hyalinized": 57.9,
+        "gastric": 0.3,
+        "liver": 0.0,
+        "adipose": 1.5,
+        "necrosis_infl": 30.2
+      },
+      "w_frac": 1.0
+    },
+    "4488-14": {
+      "patches": 1179,
+      "patch_um": 511.9,
+      "mean_conf": 0.831,
+      "top_class": "gist_spindle",
+      "top_label": "Spindle-cell tumour / GIST",
+      "pcts": {
+        "gist_spindle": 63.1,
+        "desmoid": 8.5,
+        "hyalinized": 7.0,
+        "gastric": 0.0,
+        "liver": 4.5,
+        "adipose": 2.2,
+        "necrosis_infl": 14.7
+      },
+      "w_frac": 1.0
+    },
+    "4488-15": {
+      "patches": 928,
+      "patch_um": 511.9,
+      "mean_conf": 0.766,
+      "top_class": "gist_spindle",
+      "top_label": "Spindle-cell tumour / GIST",
+      "pcts": {
+        "gist_spindle": 52.4,
+        "desmoid": 11.6,
+        "hyalinized": 15.1,
+        "gastric": 0.0,
+        "liver": 12.1,
+        "adipose": 3.4,
+        "necrosis_infl": 5.4
+      },
+      "w_frac": 1.0
+    },
+    "4488-16": {
+      "patches": 1034,
+      "patch_um": 511.9,
+      "mean_conf": 0.782,
+      "top_class": "liver",
+      "top_label": "Normal liver parenchyma",
+      "pcts": {
+        "gist_spindle": 32.9,
+        "desmoid": 9.9,
+        "hyalinized": 14.1,
+        "gastric": 0.1,
+        "liver": 33.9,
+        "adipose": 2.1,
+        "necrosis_infl": 7.0
+      },
+      "w_frac": 1.0
+    },
+    "4488-17": {
+      "patches": 1039,
+      "patch_um": 511.9,
+      "mean_conf": 0.69,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 37.5,
+        "desmoid": 37.7,
+        "hyalinized": 14.1,
+        "gastric": 0.1,
+        "liver": 0.5,
+        "adipose": 1.8,
+        "necrosis_infl": 8.3
+      },
+      "w_frac": 1.0
+    },
+    "4488-18": {
+      "patches": 946,
+      "patch_um": 511.9,
+      "mean_conf": 0.756,
+      "top_class": "liver",
+      "top_label": "Normal liver parenchyma",
+      "pcts": {
+        "gist_spindle": 13.1,
+        "desmoid": 9.0,
+        "hyalinized": 10.1,
+        "gastric": 0.0,
+        "liver": 46.7,
+        "adipose": 3.2,
+        "necrosis_infl": 17.9
+      },
+      "w_frac": 1.0
+    },
+    "4488-19_rescan2": {
+      "patches": 985,
+      "patch_um": 511.9,
+      "mean_conf": 0.813,
+      "top_class": "necrosis_infl",
+      "top_label": "Necrosis / dense inflammation",
+      "pcts": {
+        "gist_spindle": 0.0,
+        "desmoid": 1.0,
+        "hyalinized": 0.3,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 2.5,
+        "necrosis_infl": 96.1
+      },
+      "w_frac": 1.0
+    },
+    "4488-20": {
+      "patches": 721,
+      "patch_um": 511.9,
+      "mean_conf": 0.816,
+      "top_class": "liver",
+      "top_label": "Normal liver parenchyma",
+      "pcts": {
+        "gist_spindle": 0.0,
+        "desmoid": 0.0,
+        "hyalinized": 0.8,
+        "gastric": 0.0,
+        "liver": 95.3,
+        "adipose": 0.3,
+        "necrosis_infl": 3.6
+      },
+      "w_frac": 1.0
+    },
+    "cito699_Intern": {
+      "patches": 190,
+      "patch_um": 511.9,
+      "mean_conf": 0.882,
+      "top_class": "adipose",
+      "top_label": "Adipose tissue (fat)",
+      "pcts": {
+        "gist_spindle": 0.0,
+        "desmoid": 9.5,
+        "hyalinized": 0.5,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 83.2,
+        "necrosis_infl": 6.8
+      },
+      "w_frac": 1.0
+    },
+    "cito700_Intern_rescan2": {
+      "patches": 83,
+      "patch_um": 511.9,
+      "mean_conf": 0.559,
+      "top_class": "necrosis_infl",
+      "top_label": "Necrosis / dense inflammation",
+      "pcts": {
+        "gist_spindle": 0.0,
+        "desmoid": 0.0,
+        "hyalinized": 8.4,
+        "gastric": 0.0,
+        "liver": 3.6,
+        "adipose": 34.9,
+        "necrosis_infl": 53.0
+      },
+      "w_frac": 1.0
+    },
+    "4222-1": {
+      "patches": 303,
+      "patch_um": 511.9,
+      "mean_conf": 0.501,
+      "top_class": "desmoid",
+      "top_label": "Desmoid fibromatosis / collagenous stroma",
+      "pcts": {
+        "gist_spindle": 0.3,
+        "desmoid": 50.8,
+        "hyalinized": 18.8,
+        "gastric": 0.0,
+        "liver": 0.0,
+        "adipose": 10.9,
+        "necrosis_infl": 19.1
+      },
+      "w_frac": 1.0
+    },
+    "4222-2": {
+      "patches": 25,
+      "patch_um": 511.9,
+      "mean_conf": 0.77,
+      "top_class": "liver",
+      "top_label": "Normal liver parenchyma",
+      "pcts": {
+        "gist_spindle": 16.0,
+        "desmoid": 0.0,
+        "hyalinized": 0.0,
+        "gastric": 0.0,
+        "liver": 68.0,
+        "adipose": 0.0,
+        "necrosis_infl": 16.0
+      },
+      "w_frac": 1.0
+    }
+  },
+  "v": "2026-12-02"
+}

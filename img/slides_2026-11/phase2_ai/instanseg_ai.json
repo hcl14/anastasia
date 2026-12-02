@@ -168,6 +168,176 @@
       "area_p10_um2": 10.5,
       "area_p90_um2": 48.8,
       "qa_img": "https://storage.googleapis.com/case-scans-84f618ae/phase2_gpu_2026-11-23/qa_instanseg_4488-14_Ki67_rescan2.jpg"
+    },
+    "4488-2_Intern": {
+      "region_xy": [
+        8174,
+        65392
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 513,
+      "median_area_um2": 52.5,
+      "area_p10_um2": 18.0,
+      "area_p90_um2": 107.9,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-2_Intern.jpg"
+    },
+    "4488-3_Intern": {
+      "region_xy": [
+        8174,
+        32696
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 1041,
+      "median_area_um2": 59.5,
+      "area_p10_um2": 18.5,
+      "area_p90_um2": 110.8,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-3_Intern.jpg"
+    },
+    "4488-5_Intern": {
+      "region_xy": [
+        73566,
+        32696
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 4407,
+      "median_area_um2": 54.8,
+      "area_p10_um2": 21.5,
+      "area_p90_um2": 103.8,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-5_Intern.jpg"
+    },
+    "4488-7_Intern": {
+      "region_xy": [
+        12261,
+        16348
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 1201,
+      "median_area_um2": 73.5,
+      "area_p10_um2": 25.2,
+      "area_p90_um2": 149.2,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-7_Intern.jpg"
+    },
+    "4488-12": {
+      "region_xy": [
+        24522,
+        16348
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 4527,
+      "median_area_um2": 54.8,
+      "area_p10_um2": 28.2,
+      "area_p90_um2": 101.0,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-12.jpg"
+    },
+    "4488-13": {
+      "region_xy": [
+        57218,
+        69479
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 2145,
+      "median_area_um2": 45.2,
+      "area_p10_um2": 20.8,
+      "area_p90_um2": 90.5,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-13.jpg"
+    },
+    "4488-14": {
+      "region_xy": [
+        81740,
+        36783
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 2645,
+      "median_area_um2": 74.5,
+      "area_p10_um2": 32.2,
+      "area_p90_um2": 134.1,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-14.jpg"
+    },
+    "4488-15": {
+      "region_xy": [
+        20435,
+        49044
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 2923,
+      "median_area_um2": 64.0,
+      "area_p10_um2": 33.0,
+      "area_p90_um2": 115.5,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-15.jpg"
+    },
+    "4488-16": {
+      "region_xy": [
+        16348,
+        49044
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 1549,
+      "median_area_um2": 70.0,
+      "area_p10_um2": 27.5,
+      "area_p90_um2": 154.8,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-16.jpg"
+    },
+    "4488-17": {
+      "region_xy": [
+        44957,
+        28609
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 1809,
+      "median_area_um2": 48.2,
+      "area_p10_um2": 27.2,
+      "area_p90_um2": 86.1,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-17.jpg"
+    },
+    "4488-18": {
+      "region_xy": [
+        20435,
+        65392
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 2517,
+      "median_area_um2": 53.5,
+      "area_p10_um2": 25.5,
+      "area_p90_um2": 118.9,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4488-18.jpg"
+    },
+    "cito699_Intern": {
+      "region_xy": [
+        4087,
+        24522
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 913,
+      "median_area_um2": 63.2,
+      "area_p10_um2": 28.5,
+      "area_p90_um2": 116.1,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_cito699_Intern.jpg"
+    },
+    "4222-1": {
+      "region_xy": [
+        44957,
+        20435
+      ],
+      "size_px": 4096,
+      "mpp": 0.5,
+      "nuclei_count": 745,
+      "median_area_um2": 26.0,
+      "area_p10_um2": 9.8,
+      "area_p90_um2": 66.8,
+      "qa_img": "img/slides_2026-11/qa_instanseg/qa_instanseg_4222-1.jpg"
     }
-  }
+  },
+  "v": "2026-12-02"
 }
