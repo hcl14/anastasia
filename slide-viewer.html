@@ -42,6 +42,13 @@ header a{color:var(--accent);font-size:13.5px}
 #allai,#measBtn,#measClr{font:inherit;font-size:12.5px;padding:2px 9px;border-radius:4px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}#allai:hover,#measBtn:hover,#measClr:hover{border-color:var(--accent);color:#fff}#measBtn.on{background:#0284c7;border-color:#38bdf8;color:#fff}#measClr{display:none;background:#4a1d2b;border-color:#9f3f58}
 #wrap.measuring #osd{cursor:crosshair}
 #measHint{display:none;position:absolute;left:50%;transform:translateX(-50%);top:10px;max-width:calc(100% - 24px);z-index:6;background:rgba(16,20,31,.92);color:#e8ecf3;border:1px solid #38bdf8;padding:5px 12px;border-radius:6px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.4);white-space:normal;text-align:center}
+#ctxmenu{display:none;position:fixed;z-index:20;min-width:230px;max-width:290px;max-height:calc(100vh - 16px);overflow:auto;background:#131b2e;color:#e8ecf3;border:1px solid #3c4e74;border-radius:8px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.55);font-size:13px}
+#ctxmenu .ch{padding:5px 12px;color:#9bb6e0;font-size:11.5px;border-bottom:1px solid #26334f;line-height:1.35}
+#ctxmenu .csep{height:1px;background:#26334f;margin:4px 0}
+#ctxmenu .csec{padding:3px 12px 2px;color:#8fa0bd;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#ctxmenu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;color:var(--fg);font:inherit;padding:5px 12px;cursor:pointer;gap:10px}
+#ctxmenu button:hover{background:#233357;color:#fff}
+#ctxmenu button .k{color:#8fa0bd;font-size:11.5px;white-space:nowrap}
 #aimod{align-items:flex-start;padding:24px 14px}#aimod .box{width:min(920px,96vw);background:#172033;border:1px solid #32405c;border-radius:10px;padding:16px 18px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
 #aimod .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}#aimod h2{font-size:18px;margin:0;font-weight:600}
 #aimod .cls{font:inherit;font-size:13px;padding:3px 10px;border-radius:5px;border:1px solid #4a5874;background:#1d2b4f;color:var(--fg);cursor:pointer}#aimod .cls:hover{border-color:var(--accent)}
@@ -56,13 +63,13 @@ header a{color:var(--accent);font-size:13.5px}
 .mcard .msl{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.mcard .msl a,.mcard .msl button{font:inherit;font-size:11.5px;padding:2px 7px;border-radius:4px;border:1px solid #3c4b69;background:#1a2540;color:#d6e4ff;text-decoration:none;cursor:pointer}.mcard .msl button{background:#5a23ad;border-color:#7d42d9;color:#fff}.mcard .msl a:hover{border-color:var(--accent)}
 #info{color:var(--muted);font-size:12.5px;padding:6px 14px;background:#14213d}
 </style>
-<script>(function(){var V="20261202-0130";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
+<script>(function(){var V="20261202-0135";window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});fetch("site_version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.v&&d.v!==V&&sessionStorage.getItem("sv_reloaded")!==d.v){sessionStorage.setItem("sv_reloaded",d.v);location.reload(true);}}).catch(function(){});})();</script>
 </head>
 <body>
 <header><h1 id="title">Slide viewer</h1><span class="meta" id="sub"></span>
 <span id="szsw">Size:<button data-k="o">Original</button><button data-k="l">Low</button><button data-k="m">Medium</button><button data-k="h">High</button></span>
 <button id="measBtn" type="button" title="Measure distance between two points (M)">Measure (mm)</button><button id="measClr" type="button" title="Clear all measurements">Clear</button><span id="ai">AI layers:<button class="aib" data-l="qc" title="GrandQC artifact segmentation (Weng et al., Nat Commun 2024)">Quality (GrandQC)</button><button class="aib" data-l="nuc" title="MapDe nucleus density (TIAToolbox 2.1.3, CoNIC weights)">Nuclei (MapDe)</button><button class="aib" data-l="hv" title="HoVer-Net nuclear segmentation &amp; typing (TIAToolbox 2.1.3, PanNuke weights)">Outlines (HoVer-Net)</button><button class="aib" data-l="tissue" title="CONCH (Nat Med 2024) 7-class zero-shot spatial tissue &amp; tumour heatmap">Tissue Atlas (CONCH)</button><button class="aib" data-l="gist_patch" title="PathfinderLab GIST ResNet50 patch-level softmax &amp; confidence heatmap">GIST Patch Map</button><button class="aib" data-l="ki67" title="HistoForge DeepLIIF Ki-67 nuclear segmentation &amp; hotspot rings">Ki-67 (DeepLIIF)</button><button class="aib" data-l="bcat" title="Quantitative nuclear β-catenin H-DAB color deconvolution (30 regions)">β-catenin (DAB)</button><button class="aib" data-l="instanseg" title="InstanSeg 40× brightfield nuclear segmentation ROI &amp; QA preview">InstanSeg</button></span><button id="allai" type="button" title="Browse all computed AI masks, models, papers, GitHub and Hugging Face links">All AI models &amp; masks</button><a href="slides-2026-11.html" id="back">← all slide scans</a><a id="svs" href="#" target="_blank">original SVS on Drive</a><a id="dl" href="#" target="_blank">this JPEG on Drive</a></header>
-<div id="wrap"><div id="osd"></div><canvas id="hvc"></canvas><div id="measHint"></div>
+<div id="wrap"><div id="osd"></div><canvas id="hvc"></canvas><div id="measHint"></div><div id="ctxmenu" role="menu"></div>
 <div id="pick" class="ov"><div class="box"><h2>Choose image size</h2><p id="pickp">The original scan has full 40× detail and loads only what is on screen. The three reduced sizes are single images: larger ones show more detail but take longer to load and need more memory.</p><div id="opts"></div>
 <p style="margin-top:10px">You can switch size later from the bar at the top.</p></div></div>
 <div id="load" class="ov" style="display:none"><div class="box"><div class="t" id="lt">Preparing…</div><div class="track"><div class="fill" id="lf"></div></div><div class="s" id="ls"></div></div></div>
@@ -380,13 +387,60 @@ function mkViewer(ts,z,extra){
     measHover=viewer.viewport.viewerElementToViewportCoordinates(new OpenSeadragon.Point(e.clientX-rc.left,e.clientY-rc.top));
     drawHV();
   });}
-  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';upd();Object.values(LAY).forEach(L=>L.item=null);showAI();drawHV();});
+  viewer.addHandler('open',()=>{show('load',0);$('scale').style.display='block';const sx=qs.get('x'),sy=qs.get('y'),sz=qs.get('z');if(sx!==null&&sy!==null&&Number.isFinite(+sx)&&Number.isFinite(+sy)&&viewer.world.getItemCount()){const it=viewer.world.getItemAt(0),sc=natW?it.source.dimensions.x/natW:1;viewer.viewport.panTo(it.imageToViewportCoordinates(new OpenSeadragon.Point(+sx*sc,+sy*sc)),true);if(sz!==null&&+sz>0)viewer.viewport.zoomTo(it.imageToViewportZoom(+sz*sc),null,true);}upd();Object.values(LAY).forEach(L=>L.item=null);showAI();drawHV();});
   viewer.addHandler('update-viewport',drawHV);
   viewer.addHandler('open-failed',e=>fail('Viewer error: '+(e.message||'unknown')));
   viewer.addHandler('animation',()=>{upd();drawHV();});viewer.addHandler('resize',()=>{upd();drawHV();});
 }
+const ctx=$('ctxmenu'),hideCtx=()=>{if(ctx)ctx.style.display='none';};
+function toggleLayer(k){const L=LAY[k];if(!L||!L.data)return;L.on=!L.on;const hb=document.querySelector('.aib[data-l="'+k+'"]');if(hb)hb.classList.toggle('on',L.on);showAI();}
+const CTX_LBL={qc:'Quality (GrandQC)',nuc:'Nuclei (MapDe)',hv:'Outlines (HoVer-Net)',tissue:'Tissue Atlas (CONCH)',gist_patch:'GIST Patch Map',ki67:'Ki-67 (DeepLIIF)',bcat:'β-catenin (DAB)',instanseg:'InstanSeg'};
+$('osd').addEventListener('contextmenu',e=>{
+  if(!viewer||!viewer.world.getItemCount())return;
+  e.preventDefault();
+  const it=viewer.world.getItemAt(0),rc=$('osd').getBoundingClientRect();
+  const pt=new OpenSeadragon.Point(e.clientX-rc.left,e.clientY-rc.top);
+  const vp=viewer.viewport.viewerElementToViewportCoordinates(pt),ip=it.viewportToImageCoordinates(vp);
+  const sc=natW?it.source.dimensions.x/natW:1,nx=Math.round(ip.x/sc),ny=Math.round(ip.y/sc),num=meta.native_um||0.25;
+  const distFromStart=measStart?fmtDist(Math.hypot(ip.x-it.viewportToImageCoordinates(measStart).x,ip.y-it.viewportToImageCoordinates(measStart).y)*activeUm):'';
+  const hdr='<div class="ch"><b>'+nx.toLocaleString('en-US')+', '+ny.toLocaleString('en-US')+' px</b> · '+(nx*num/1000).toFixed(2)+', '+(ny*num/1000).toFixed(2)+' mm'+(distFromStart?'<br>Δ from 1st point: <b>'+distFromStart+'</b>':'')+'</div>';
+  const rows=[],act={};
+  const add=(id,label,ktxt,fn)=>{rows.push('<button type="button" data-c="'+id+'"><span>'+label+'</span>'+(ktxt?'<span class="k">'+ktxt+'</span>':'')+'</button>');act[id]=fn;};
+  if(measuring&&measStart){
+    add('mfin','Finish measurement here',distFromStart,()=>{measList.push({a:measStart,b:vp});measStart=null;measHover=null;updMeasUI();drawHV();});
+    add('mcanc','Cancel 1st point','Esc',()=>{measStart=null;measHover=null;updMeasUI();drawHV();});
+  }else{
+    add('mstart','Measure distance from here','M',()=>{measuring=true;measStart=vp;measHover=vp;updMeasUI();drawHV();});
+  }
+  if(measList.length){
+    add('mundo','Undo last measurement','#'+measList.length,()=>{measList.pop();updMeasUI();drawHV();});
+    add('mclr','Clear all measurements',measList.length+'×',()=>{measList.length=0;measStart=null;measHover=null;updMeasUI();drawHV();});
+  }
+  rows.push('<div class="csep"></div>');
+  add('copy','Copy link to this location','',()=>{
+    const ai=Object.keys(LAY).filter(x=>LAY[x].on),iz=it.viewportToImageZoom(viewer.viewport.getZoom(true))/sc;
+    const u=location.origin+location.pathname+'?s='+encodeURIComponent(sid)+(cur?'&q='+cur:'')+'&x='+nx+'&y='+ny+'&z='+iz.toFixed(3)+(ai.length?'&ai='+encodeURIComponent(ai.join(',')):'');
+    if(navigator.clipboard)navigator.clipboard.writeText(u).catch(()=>{});
+    $('notice').textContent='Copied link at ('+nx+', '+ny+' px).';$('notice').style.display='block';setTimeout(()=>{$('notice').style.display='none';},2500);
+  });
+  add('z11','Zoom 1:1 native detail','',()=>viewer.viewport.zoomTo(it.imageToViewportZoom(sc/(window.devicePixelRatio||1)),vp));
+  add('zfit','Reset view (fit slide)','',()=>viewer.viewport.goHome());
+  const avail=Object.keys(LAY).filter(k=>LAY[k].data);
+  if(avail.length){
+    rows.push('<div class="csep"></div><div class="csec">AI overlays</div>');
+    avail.forEach(k=>add('ai_'+k,(LAY[k].on?'✓ ':'')+CTX_LBL[k],LAY[k].on?'ON':'',()=>toggleLayer(k)));
+  }
+  ctx.innerHTML=hdr+rows.join('');ctx.style.display='block';
+  ctx.style.left=Math.min(e.clientX,Math.max(8,window.innerWidth-ctx.offsetWidth-8))+'px';
+  ctx.style.top=Math.min(e.clientY,Math.max(8,window.innerHeight-ctx.offsetHeight-8))+'px';
+  ctx.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const fn=act[b.dataset.c];hideCtx();if(fn)fn();});
+});
+document.addEventListener('pointerdown',e=>{if(ctx.style.display==='block'&&!ctx.contains(e.target))hideCtx();});
+window.addEventListener('blur',hideCtx);
+window.addEventListener('resize',hideCtx);
 window.addEventListener('keydown',e=>{
   if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='Escape'&&ctx.style.display==='block'){hideCtx();return;}
   if(e.key==='m'||e.key==='M'){$('measBtn').click();}
   else if(e.key==='Escape'&&measuring){if(measStart){measStart=null;measHover=null;}else{measuring=false;}updMeasUI();drawHV();}
 });
